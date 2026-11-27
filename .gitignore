@@ -1,0 +1,7 @@
+# publish only the site
+/*
+!/index.html
+!/data.js
+!/img/
+!/.gitignore
+!/.nojekyll

@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือ TS Online 1.8</title>
+<style>
+:root{
+  --bg:#f6f1e7;--panel:#fffdf8;--ink:#2b2118;--muted:#7a6a58;--line:#e4d8c4;
+  --accent:#b4441f;--accent-ink:#fff;--chip:#efe6d6;--good:#2f7d4f;--warn:#a35a00;
+  --earth:#8a5a2b;--water:#2d6fb7;--fire:#c0392b;--wind:#3c8d5a;--other:#6b5b95;--none:#8b8b8b;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17130f;--panel:#221c16;--ink:#efe5d6;--muted:#a8977f;--line:#3a3027;
+  --accent:#e0703f;--accent-ink:#1a1210;--chip:#2e261e;--good:#6fcf97;--warn:#f2a54a;
+  --earth:#c48a50;--water:#6aa8ef;--fire:#ef6f5e;--wind:#6fcf97;--other:#b19ae0;--none:#9a9a9a;
+}}
+:root[data-theme="dark"]{
+  --bg:#17130f;--panel:#221c16;--ink:#efe5d6;--muted:#a8977f;--line:#3a3027;
+  --accent:#e0703f;--accent-ink:#1a1210;--chip:#2e261e;--good:#6fcf97;--warn:#f2a54a;
+  --earth:#c48a50;--water:#6aa8ef;--fire:#ef6f5e;--wind:#6fcf97;--other:#b19ae0;--none:#9a9a9a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Sarabun","Leelawadee UI","Tahoma",sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0 6px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;letter-spacing:.2px}
+h1 small{color:var(--muted);font-weight:400;font-size:13px;margin-left:6px}
+.theme{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:8px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 6px;align-items:center}
+.filters input,.filters select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;min-width:0}
+.filters input[type=search]{flex:1 1 240px}
+.filters input[type=number]{width:84px}
+.filters label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.count{color:var(--muted);font-size:13px;padding:2px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;min-width:0}
+.pic{flex:0 0 96px;height:112px;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:10px;overflow:hidden}
+.pic img{max-width:92px;max-height:108px;image-rendering:pixelated}
+.ipic{flex:0 0 52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:10px}
+.ipic img{width:32px;height:32px;image-rendering:pixelated}
+.body{min-width:0;flex:1}
+.name{font-weight:700;font-size:16px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.lv{font-size:12px;color:var(--muted);font-weight:400}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;font-weight:600;vertical-align:1px}
+.el0{background:var(--none)}.el1{background:var(--earth)}.el2{background:var(--water)}.el3{background:var(--fire)}.el4{background:var(--wind)}.el5{background:var(--other)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{border-color:var(--good);color:var(--good)}.tag.no{border-color:var(--warn);color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:0 12px;font-size:12.5px;color:var(--muted);margin:4px 0;width:max-content;max-width:100%}
+.stats b{color:var(--ink);font-weight:600}
+.row{font-size:13px;margin-top:4px}
+.row .k{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:3px;background:var(--chip);border-radius:6px;padding:1px 6px;font-size:12.5px;cursor:pointer;border:0;color:var(--ink);font-family:inherit;max-width:100%}
+.chip img{width:20px;height:20px;image-rendering:pixelated}
+.chip.rare{outline:1px solid var(--warn)}
+.chip:hover{outline:1px solid var(--accent)}
+.more{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:12.5px;padding:0 4px}
+.desc{font-size:12.5px;color:var(--muted);margin-top:4px}
+.loadmore{display:block;margin:16px auto 32px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+section.page{display:none}section.page.on{display:block}
+.prose{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.prose h2{font-size:17px;margin:0 0 8px}
+.prose p,.prose li{margin:4px 0}
+.prose code{background:var(--chip);padding:0 5px;border-radius:4px}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:var(--panel);border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+table.formula{width:100%;border-collapse:collapse;font-size:13.5px}
+table.formula td,table.formula th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.formula th{color:var(--muted);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:8px 14px}
+summary{cursor:pointer;font-weight:600}
+.skill{margin:3px 0 5px}
+.sic{width:20px;height:20px;border-radius:4px;vertical-align:-5px;margin-right:3px}
+.sic.noic{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;font-style:normal}
+.skpic{flex:0 0 52px;height:52px;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:10px}
+.skpic img{width:40px;height:40px;border-radius:6px}
+.skpic .noic{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
+.skill .desc{margin-top:0}
+ol.route{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 40px;margin:12px 0}
+ol.route li{margin:6px 0}
+.xy{font-weight:700;color:var(--accent)}
+.combo{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 7px;margin:2px;font-size:12.5px}
+.empty{color:var(--muted);padding:30px;text-align:center}
+.card.wide{display:block}
+.chain{display:flex;gap:8px;align-items:stretch}
+.stage{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stage .spic{height:76px;display:flex;align-items:center;justify-content:center;background:var(--chip);border-radius:8px;margin-bottom:6px}
+.stage .spic img{max-height:72px;max-width:100%;image-rendering:pixelated}
+.stage .name{font-size:15px}
+.stage .stats{grid-template-columns:repeat(2,auto)}
+.step{flex:0 0 190px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12.5px;padding-top:30px}
+.step .arrow{font-size:22px;color:var(--accent);line-height:1}
+.step .row{text-align:left;width:100%}
+.chip.new{outline:1px solid var(--good)}
+.warnrow{color:var(--warn);font-size:13px;margin-top:6px}
+.sklink{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.shape{display:inline-grid;grid-template-columns:repeat(5,13px);gap:2px;vertical-align:middle;margin:2px 6px 2px 0}
+.shape i{width:13px;height:13px;border-radius:3px;background:var(--chip);border:1px solid var(--line)}
+.shape i.t{background:var(--accent);border-color:var(--accent)}
+.shape i.h{background:var(--warn);border-color:var(--warn);opacity:.55}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 16px;margin:8px 0}
+.shapes > div{display:flex;align-items:center;gap:6px;font-size:13.5px}
+@media (max-width:820px){.chain{flex-direction:column}.step{flex-basis:auto;padding-top:0}.step .arrow{transform:rotate(90deg)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.pic{flex-basis:76px;height:96px}.pic img{max-width:72px;max-height:92px}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel)}
+.tblwrap{overflow-x:auto}
+.ok{color:var(--good)}
+.todo{color:var(--muted)}
+.badge.new{background:var(--good)}
+.el6,.el7,.el8{background:var(--other)}
+.pos{font-size:12px;color:var(--muted)}
+.drop{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.drop .chip img{width:22px;height:22px}
+.pct{font-size:11px;color:var(--muted)}
+.prose h3{font-size:15px;margin:14px 0 6px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.toc a{background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:13px;text-decoration:none}.toc a:hover{outline:1px solid var(--accent)}
+figure.shot{margin:10px 0 14px}figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figure.shot figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+.sprites{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}.sprites figure{margin:0;text-align:center;width:112px}.sprites img{max-width:100px;max-height:110px;image-rendering:pixelated}.sprites figcaption{font-size:12px;color:var(--muted)}
+img.ii{width:22px;height:22px;vertical-align:-6px;margin-right:3px;image-rendering:pixelated}
+.prose[id^="f-"]{scroll-margin-top:110px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>คู่มือ TS Online มือถือ <small>ข้อมูลจาก client TSOC 1.8 (Npc_C, Item_C, Skill_C, Eve.emg)</small></h1>
+      <button class="theme" id="theme" title="สลับธีมสว่าง/มืด">◐ ธีม</button>
+    </div>
+    <nav id="tabs">
+      <button data-p="mons" class="on">มอนสเตอร์ &amp; ของดรอป</button>
+      <button data-p="items">ไอเทม: ดรอปจากไหน</button>
+      <button data-p="npcs">NPC</button>
+      <button data-p="maps">แผนที่</button>
+      <button data-p="skills">สกิล</button>
+      <button data-p="mounts">พาหนะ</button>
+      <button data-p="xweap">อาวุธพิเศษ</button>
+      <button data-p="forge">หลอม</button>
+      <button data-p="tower">หอนกยูง</button>
+      <button data-p="systems">ระบบใหม่</button>
+      <button data-p="help">กติกาดรอป</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page on" id="mons">
+    <div class="filters">
+      <input type="search" id="mq" placeholder="ค้นหาชื่อมอนสเตอร์ ชื่อของดรอป หรือชื่อ/เลขแผนที่">
+      <select id="mwhere">
+        <option value="">ทุกแบบ</option>
+        <option value="e">พบแบบสุ่มบนแผนที่</option>
+        <option value="w">ยืนบนแผนที่ (กดสู้)</option>
+        <option value="v">สู้ในอีเวนต์/เควส</option>
+      </select>
+      <select id="mel"><option value="">ทุกธาตุ</option><option value="1">ดิน</option><option value="2">น้ำ</option><option value="3">ไฟ</option><option value="4">ลม</option></select>
+      <input type="number" id="mmin" placeholder="Lv ต่ำสุด"><input type="number" id="mmax" placeholder="Lv สูงสุด">
+      <label><input type="checkbox" id="mdrop"> มีของดรอป</label>
+      <label><input type="checkbox" id="mcatch"> จับได้</label>
+      <label><input type="checkbox" id="mnew"> เฉพาะตัวใหม่ใน 1.8</label>
+    </div>
+    <div class="count" id="mcount"></div>
+    <div class="grid" id="mlist"></div>
+    <button class="loadmore" id="mmore">แสดงเพิ่ม</button>
+  </section>
+
+  <section class="page" id="items">
+    <div class="filters">
+      <input type="search" id="iq" placeholder="ค้นหาชื่อไอเทม หรือชื่อมอนสเตอร์ที่ดรอป">
+      <select id="ikind">
+        <option value="drop">ดรอปจากมอนสเตอร์</option>
+        <option value="shop">ขายในร้าน</option>
+        <option value="eq">อุปกรณ์สวมใส่ทั้งหมด</option>
+        <option value="">ทั้งหมด</option>
+      </select>
+      <select id="ifit"><option value="">ทุกช่อง</option><option value="1">หมวก</option><option value="2">เสื้อ</option><option value="3">อาวุธ</option><option value="4">ข้อมือ</option><option value="5">รองเท้า</option><option value="6">พิเศษ</option><option value="0">ไม่ใช่อุปกรณ์</option></select>
+      <label><input type="checkbox" id="inew"> เฉพาะไอเทมใหม่ใน 1.8</label>
+    </div>
+    <div class="count" id="icount"></div>
+    <div class="grid" id="ilist"></div>
+    <button class="loadmore" id="imore">แสดงเพิ่ม</button>
+  </section>
+
+  <section class="page" id="npcs">
+    <div class="filters">
+      <input type="search" id="nq" placeholder="ค้นหาชื่อ NPC หรือชื่อ/เลขแผนที่">
+      <label><input type="checkbox" id="nnew"> เฉพาะ NPC ใหม่ใน 1.8</label>
+    </div>
+    <div class="count" id="ncount"></div>
+    <div class="grid" id="nlist"></div>
+    <button class="loadmore" id="nmore">แสดงเพิ่ม</button>
+  </section>
+
+  <section class="page" id="maps">
+    <div class="filters">
+      <input type="search" id="pq" placeholder="ค้นหาชื่อหรือเลขแผนที่">
+      <label><input type="checkbox" id="pnew"> เฉพาะแผนที่ใหม่ใน 1.8</label>
+    </div>
+    <div class="count" id="pcount"></div>
+    <div id="plist"></div>
+    <button class="loadmore" id="pmore">แสดงเพิ่ม</button>
+  </section>
+
+  <section class="page" id="skills">
+    <div class="filters">
+      <input type="search" id="sq" placeholder="ค้นหาชื่อสกิล">
+      <select id="sel"><option value="">ทุกธาตุ</option><option value="1">ดิน</option><option value="2">น้ำ</option><option value="3">ไฟ</option><option value="4">ลม</option><option value="5">อื่น ๆ</option></select>
+      <select id="stype"><option value="">ทุกประเภท</option><option value="dmg">โจมตี (ทำดาเมจ)</option><option value="other">สนับสนุน / สภาวะ / อื่น ๆ</option></select>
+      <select id="sstat"><option value="">ทุก stat</option><option value="int">ดาเมจจาก INT</option><option value="atk">ดาเมจจาก ATK</option></select>
+      <select id="sarea"><option value="">ทุกระยะ</option><option value="1">ตัวเดียว</option><option value="2">2 ตัว</option><option value="3">3 ตัว</option><option value="5">กากบาท</option><option value="6">6 ตัว</option><option value="7">ทั้งแถว</option><option value="8">ทั้งทีม</option></select>
+      <label><input type="checkbox" id="smon"> มีมอนสเตอร์ใช้</label>
+      <label><input type="checkbox" id="snew"> เฉพาะสกิลใหม่ใน 1.8</label>
+    </div>
+    <details class="prose" style="margin-top:4px"><summary>สูตรดาเมจสกิลบน server นี้ (กดเพื่อดู)</summary>
+      <p><b>ดาเมจพื้นฐาน</b> = (เลเวลผู้ใช้ + <b>stat</b>) × (เกรดสกิล + 0.1 × เลเวลสกิล) ÷ <b>ตัวหาร</b>ของระยะ</p>
+      <ul>
+        <li><b>stat</b>: สกิลกายภาพ (ช่อง atkKind ≠ 0) ใช้ <b>ATK</b> ส่วนสกิลเวทย์ (atkKind = 0) ใช้ <b>INT × 0.75</b></li>
+        <li><b>ตัวหาร</b>: ตัวเดียว ÷1, 2–3 ตัว ÷2, กากบาท/6 ตัว/ทั้งแถว ÷3, ทั้งทีม ÷4 (ยิ่งโดนหลายตัว ดาเมจต่อตัวยิ่งลด)</li>
+        <li>แต่ละเป้าโดน (ดาเมจพื้นฐาน − เลเวลเป้า − DEF เป้า) × ธาตุ: ธาตุชนะทาง ×1.2, แพ้ทาง ×0.8 (ดิน ชนะ น้ำ ชนะ ไฟ ชนะ ลม ชนะ ดิน) มีโอกาสพลาด 5%</li>
+        <li>สกิลที่ไม่มีธาตุของตัวเอง ใช้ธาตุของผู้ใช้</li>
+      </ul>
+      <div class="note">client 1.8 ไม่มีสูตรดาเมจ (เกม 1.8 คำนวณฝั่ง server ของผู้ให้บริการ) สูตรนี้จึงเป็นสูตรชั่วคราวของ server นี้ ค่าเกรด ระยะ และ stat มาจากไฟล์ 1.8 จริง แต่ตัวเลขดาเมจอาจยังไม่ตรงกับเกมจริง ส่วนสกิลประเภทสนับสนุน/สภาวะ server นี้ยังไม่รองรับ ใช้แล้วจะกลายเป็นโจมตีปกติ</div>
+    </details>
+    <div class="count" id="scount"></div>
+    <div class="grid" id="slist"></div>
+    <button class="loadmore" id="smore">แสดงเพิ่ม</button>
+  </section>
+
+  <section class="page" id="mounts">
+    <div class="prose">
+      <h2>พาหนะ (ม้า) ใช้อย่างไร</h2>
+      <p>หน้าต่างพาหนะมี 5 แท็บ ค่าที่ได้จากพาหนะ<b>บวกให้ตัวละครตลอดเวลา</b> ไม่ต้องขี่อยู่ก็ได้ ยกเว้นความเร็ววิ่งที่ได้เฉพาะตอนขี่</p>
+      <ul>
+        <li><b>สถานะ</b>: ดูค่าที่พาหนะบวกให้ทั้งหมด (จาก “เลี้ยง” + “สวมใส่” × โบนัส “รวบรวม”) และปุ่มขึ้น/ลงพาหนะ</li>
+        <li><b>ระดับ</b>: เลื่อนระดับพาหนะ (1–10) ใช้ยาเลื่อนขั้นพาหนะ + เงิน ระดับสูงขึ้น <b>วิ่งเร็วขึ้น</b> และ<b>ปลดเพดานของ “เลี้ยง”</b></li>
+        <li><b>เลี้ยง</b>: ป้อนยาหยั่งรู้ 5 ชนิด เพิ่ม <b>ATK, INT, DEF, HP สูงสุด, SP สูงสุด</b> แต่ละค่าเลี้ยงได้ไม่เกินระดับพาหนะ (พาหนะระดับ 3 เลี้ยงแต่ละค่าได้ถึงขั้น 3)</li>
+        <li><b>สวมใส่</b>: อุปกรณ์ม้า 5 ช่อง แต่ละช่องเพิ่มค่าคนละอย่าง (ตารางด้านล่าง)</li>
+        <li><b>รวบรวม</b>: ลักษณะพาหนะ (หน้าตาม้า) ที่สะสมได้ มีลักษณะละ <b>+1%</b> ให้ค่าทั้งหมดจาก “เลี้ยง” และ “สวมใส่” (สะสม 10 แบบ = ×1.10) ปุ่มสับเปลี่ยนใช้เลือกหน้าตาที่จะขี่</li>
+      </ul>
+      <div class="note">กติกาข้างบนมาจากโค้ดของ client (Origin <code>Mounts.lua</code>, <code>Calculator.lua</code>) และตัวเลขทั้งหมดมาจากไฟล์ 1.8 <code>Mounts_C.dat</code>, <code>MountsGrow_C.dat</code>, <code>Item_C.dat</code><br>
+      <b>สถานะบน server นี้:</b> <span class="ok">ทำแล้ว</span> ได้ลักษณะพาหนะจากการจับ, ขึ้น/ลงพาหนะ, สับเปลี่ยนลักษณะ ·
+      เลื่อนระดับ, สวมใส่อุปกรณ์ม้า · <span class="todo">ยังไม่ทำ</span> เลี้ยง (ปุ่มกดได้แต่ server ยังไม่ตอบ)</div>
+
+      <h2>ระดับ: ต้องใช้อะไร ได้อะไร</h2>
+      <div class="tblwrap" id="mgrow"></div>
+
+      <h2>เลี้ยง: แต่ละขั้นเพิ่มเท่าไร</h2>
+      <p>ตัวเลขคือค่าที่ได้ <b>รวม</b> เมื่อเลี้ยงถึงขั้นนั้น (ไม่ใช่บวกเพิ่มทีละขั้น) และจำนวนยาที่ต้องป้อนเพื่อขึ้นขั้นนั้น</p>
+      <div class="tblwrap" id="mfeed"></div>
+
+      <h2>สวมใส่: อุปกรณ์ม้า</h2>
+      <p>อุปกรณ์มี 4 ระดับคุณภาพ (ทั่วไป, ปานกลาง, ยอดเยี่ยม, สุดยอด) แต่ละชิ้นมีขั้น 0–10 ตัวเลขในตารางคือค่า<b>ขั้น 0 → ขั้น 10</b></p>
+      <div class="tblwrap" id="mequip"></div>
+
+      <h2>สวมใส่: วิธีใส่</h2>
+      <ol>
+        <li>เปิดหน้าต่างพาหนะ แท็บ <b>สวมใส่</b> กดอุปกรณ์ม้าในกระเป๋าด้านขวา ชิ้นนั้นจะเข้าช่องของมันเอง (บังเหียน, อานม้า, แส้ม้า, เกือกม้า, โกลนม้า) ถ้าช่องนั้นมีของอยู่ ของเดิมจะกลับเข้ากระเป๋า</li>
+        <li>กดชิ้นที่ใส่อยู่แล้วเลือกถอด จะกลับเข้ากระเป๋า</li>
+        <li>ค่าของทุกชิ้นรวมกัน แล้วคูณโบนัส “รวบรวม” (+1% ต่อลักษณะพาหนะที่มี) บวกให้ตัวละครตลอดเวลา ไม่ต้องขี่อยู่</li>
+      </ol>
+      <p><b>ตัวอย่าง:</b> ใส่อานม้าโจมตีเบาขั้น 1 (โจมตี +4) และมีลักษณะพาหนะ 30 แบบ ได้โจมตี 4 × 1.30 = 5.2 ปัดลงเป็น <b>+5</b> · อานม้าโจมตีเบาตามขั้น: +2, +4, +6, +8, +12, +16, +20, +25, +30, +35, +50 (ขั้น 0–10)</p>
+
+      <h2>อุปกรณ์ม้าหาได้จากไหน</h2>
+      <p>อุปกรณ์ม้าในข้อมูล 1.8 มี 2 กลุ่ม หาได้คนละแบบ <b>ไม่มีร้าน NPC ขาย ไม่มีในห้าง และไม่มีมอนสเตอร์ดรอป</b></p>
+      <div class="note">
+        <b>สรุปสั้น: บน server นี้ อุปกรณ์ม้าได้จากอะไรบ้าง</b>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>กิจกรรม</th><th>ใครได้</th><th>สุ่มได้ (เกี่ยวกับม้า)</th></tr>
+          <tr><td>ดันเจี้ยน (ชนะ)</td><td>เลเวล 1–80</td><td><img class="ii" src="img/i8342.png" alt="">ถุงทั่วไป, <img class="ii" src="img/i6021.png" alt="">ม้วนวิวัฒนาการ</td></tr>
+          <tr><td>ดันเจี้ยน (ชนะ)</td><td>เลเวล 81–150</td><td>ข้างบน + <img class="ii" src="img/i8340.png" alt="">ถุงปานกลาง, <img class="ii" src="img/i1507.png" alt="">ชุดวิวัฒนาการเบา (อานม้าโจมตีเบา ฯลฯ)</td></tr>
+          <tr><td>ดันเจี้ยน (ชนะ)</td><td>เลเวลเกิน 150 หรือเกิดใหม่</td><td>ข้างบน + <img class="ii" src="img/i8341.png" alt="">ถุงยอดเยี่ยม, ชุดปุยเมฆ, <img class="ii" src="img/i8577.png" alt="">บัตรเลือกอานม้าปุยเมฆ</td></tr>
+          <tr><td>ศึกตีเมือง</td><td>ทุกคนที่มีแต้ม</td><td>ถุงทั่วไป / ปานกลาง, ม้วนวิวัฒนาการ, ชุดวิวัฒนาการเบา</td></tr>
+          <tr><td>ศึกตีเมือง</td><td>อันดับ 1–3 / ฝ่ายที่ครองเมือง</td><td>สุ่มเพิ่ม ได้ทุกอย่างรวมถึงถุงยอดเยี่ยม ชุดปุยเมฆ และบัตรเลือก</td></tr>
+          <tr><td>บอสกองทัพ</td><td>ทุกคนที่ตีบอส</td><td>ถุงทั่วไป / ปานกลาง, ม้วนวิวัฒนาการ, ชุดวิวัฒนาการเบา</td></tr>
+          <tr><td>บอสกองทัพ</td><td>3 อันดับดาเมจสูงสุด</td><td>สุ่มเพิ่ม ได้ทุกอย่างรวมถึงถุงยอดเยี่ยม ชุดปุยเมฆ และบัตรเลือก</td></tr>
+          <tr><td>หอนกยูง</td><td>—</td><td><span class="todo">ยังไม่ทำ</span> (เกมจริง: ชั้น 22 ได้ถุงของขวัญชุดวิวัฒนาการเบา)</td></tr>
+        </table></div>
+        ดันเจี้ยนทีมสุ่ม 2 ครั้ง · แต่ละครั้งสุ่มรวมกับของหลอมอีกหลายสิบอย่าง จึงไม่ได้ของม้าทุกรอบ · <b>หาไม่ได้เลย:</b> คุณภาพสุดยอด และชุดตามคุณภาพขั้น 1–10
+      </div>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กลุ่ม</th><th>ตัวอย่าง</th><th>ขั้นแรกได้จาก</th><th>ขึ้นขั้นยังไง</th></tr>
+        <tr><td><b>ชุดตามคุณภาพ</b><br>6 ลาย (ระบำดาบ, สง่างาม, แสงสว่าง, เงามืด, กระหายเลือด, จิตวิญญาณ) × 5 ชิ้น × 4 คุณภาพ</td><td>ทั่วไป‧อานม้าระบำดาบ, ปานกลาง‧แส้ม้าเงามืด</td><td>ถุงนำโชคอุปกรณ์สัตว์ขี่ <b>ทั่วไป / ปานกลาง / ยอดเยี่ยม</b> เปิดได้ถุงของชิ้นนั้น 1 ถุง แล้วเปิดอีกทีได้ชิ้นขั้น 0 สุ่มลาย<br>คุณภาพ <b>สุดยอด</b> ไม่มีที่มาในข้อมูล 1.8 เลย</td><td>ข้อมูล 1.8 <b>ไม่มีสูตรขึ้นขั้น</b>ของกลุ่มนี้ ขั้น 1–10 มีชื่อในข้อมูลแต่ไม่มีที่มา</td></tr>
+        <tr><td><b>ชุดวิวัฒนาการ</b><br>15 ชิ้น</td><td>อานม้าโจมตีเบา, แส้ม้าปัญญาเบา, โกลนม้าป้องกันเบา, เกือกม้ากายเบา, บังเหียนพลังงานเบา, ชุดปุยเมฆ 10 ชิ้น</td><td>server จริง: รางวัลหอนกยูงชั้น 22, กล่องของขวัญอุปกรณ์ม้าขี่, ห่อปุยเมฆ (แพ็กเติมเงิน), บัตรเลือกยุทธภัณฑ์พาหนะ</td><td>แท็บ <b>วิวัฒนาการ</b> ในหน้าหลอม: ชิ้นนั้น + ม้วนวิวัฒนาการของช่องนั้น + เงิน ขั้นละ 500 → 1,000 → 2,000 → 3,000 → 5,000 → 8,000 → 10,000 → 15,000 → 30,000 → 50,000 (รวม 124,500) สำเร็จทุกครั้ง</td></tr>
+      </table></div>
+      <h3>อานม้าแต่ละอันได้มาจากไหน</h3>
+      <p>อานม้าใน 1.8 มีทั้งหมด 27 แบบ (ไม่นับขั้น) ตารางนี้บอกที่มาของ<b>ขั้นแรก</b>ของแต่ละแบบ ทั้งบนเกมจริงและบน server นี้ (ชิ้นอื่นอย่างบังเหียน แส้ม้า เกือกม้า โกลนม้า หาได้แบบเดียวกัน แค่เปลี่ยนชื่อถุง)</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>อานม้า</th><th>เกมจริง (1.8)</th><th>server นี้</th><th>ขึ้นขั้น</th></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>ทั่วไป‧อานม้า</b> ระบำดาบ / สง่างาม / แสงสว่าง / เงามืด / กระหายเลือด / จิตวิญญาณ<br><small>ป้องกัน +1 (ขั้น 0 · ลายไม่มีผลต่อค่า)</small></td>
+            <td><img class="ii" src="img/i8342.png" alt="">ถุงนำโชคอุปกรณ์สัตว์ขี่ทั่วไป → 20% ได้ <img class="ii" src="img/i4214.png" alt="">ถุงนำโชคอานม้าทั่วไป → สุ่มลาย 1 ใน 6<br>หรือ <img class="ii" src="img/i6102.png" alt="">ม้วนเลือกอุปกรณ์ม้าทั่วไป</td>
+            <td>✅ ถุงทั่วไป จากกลุ่มรางวัล<b>ต้น</b></td><td>❌ ไม่มีสูตร</td></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>ปานกลาง‧อานม้า</b> 6 ลาย<br><small>ป้องกัน +2</small></td>
+            <td><img class="ii" src="img/i8340.png" alt="">ถุงนำโชคอุปกรณ์สัตว์ขี่ปานกลาง → <img class="ii" src="img/i4215.png" alt="">ถุงนำโชคอานม้าปานกลาง<br>หรือ <img class="ii" src="img/i6103.png" alt="">ม้วนเลือกอุปกรณ์ม้าปานกลาง</td>
+            <td>✅ ถุงปานกลาง จากกลุ่ม<b>กลาง</b></td><td>❌</td></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>ยอดเยี่ยม‧อานม้า</b> 6 ลาย<br><small>ป้องกัน +3</small></td>
+            <td><img class="ii" src="img/i8341.png" alt="">ถุงนำโชคอุปกรณ์สัตว์ขี่ยอดเยี่ยม → <img class="ii" src="img/i4216.png" alt="">ถุงนำโชคอานม้ายอดเยี่ยม<br>หรือ <img class="ii" src="img/i6104.png" alt="">ม้วนเลือกอุปกรณ์ม้ายอดเยี่ยม</td>
+            <td>✅ ถุงยอดเยี่ยม จากกลุ่ม<b>สูง</b></td><td>❌</td></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>สุดยอด‧อานม้า</b> 6 ลาย<br><small>ป้องกัน +4 (มีชื่อถึงขั้น 10 = +44)</small></td>
+            <td>ไม่มีที่มา</td><td>❌ หาไม่ได้</td><td>❌</td></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>อานม้าโจมตีเบา</b><br><small>โจมตี +2 → +50</small></td>
+            <td><img class="ii" src="img/i8293.png" alt="">รางวัลหอนกยูงชั้น 22 → 20% ได้ <img class="ii" src="img/i8466.png" alt="">ถุงของขวัญอานม้าโจมตี<br>หรือ <img class="ii" src="img/i8341.png" alt="">กล่องของขวัญอุปกรณ์ม้าขี่ (ของขวัญเติมเงินไหว้พระจันทร์)</td>
+            <td>✅ ได้ชิ้นตรงๆ จากกลุ่ม<b>กลาง</b><br>(หอนกยูงยังไม่ทำ)</td><td>✅ ม้วนวิวัฒนาการอานม้า + เงิน ถึงขั้น 10</td></tr>
+        <tr><td><img class="ii" src="img/i1507.png" alt=""><b>อานม้าปุยเมฆสายโจมตี</b><br><b>อานม้าปุยเมฆสายปัญญา</b><br><small>สายโจมตี: โจมตี +4 → +80 · สายปัญญา: ปัญญา +4 → +80</small></td>
+            <td><img class="ii" src="img/i8577.png" alt="">บัตรเลือกอานม้าปุยเมฆ (เลือกสายได้) จากห่ออานม้าปุยเมฆ (แพ็กเติมเงิน) หรือภารกิจ Battle Pass</td>
+            <td>✅ ได้ชิ้นตรงๆ หรือบัตรเลือก จากกลุ่ม<b>สูง</b></td><td>✅ ถึงขั้น 10</td></tr>
+      </table></div>
+      <p><b>ตัวอย่างการเปิดถุง:</b> จบดันเจี้ยนได้ <img class="ii" src="img/i8342.png" alt="">ถุงนำโชคอุปกรณ์สัตว์ขี่ทั่วไป → กดใช้ ได้ถุงของชิ้นใดชิ้นหนึ่งใน 5 ชิ้น (20% ต่อชิ้น) สมมติได้ <img class="ii" src="img/i4214.png" alt="">ถุงนำโชคอานม้าทั่วไป → กดใช้อีกที ได้อานม้าทั่วไป 1 ใน 6 ลาย (≈17% ต่อลาย) เช่น “ทั่วไป‧อานม้าเงามืด”</p>
+      <h3>ชิ้นอื่น (แส้ม้า โกลนม้า เกือกม้า บังเหียน) ได้เหมือนอานม้าไหม</h3>
+      <p><b>ได้จากที่เดียวกันทุกชิ้น</b> (ถุงนำโชคเปิดได้ถุงของชิ้นใดชิ้นหนึ่งใน 5 ชิ้น ชิ้นละ 20%) แต่<b>ค่าที่ให้ต่างกัน</b>ตามช่อง</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ช่อง</th><th>ชุดตามคุณภาพ (ถุงนำโชค)<br><small>ทั่วไป→สุดยอด ขั้น 0</small></th><th>ชุดวิวัฒนาการเบา<br><small>ขั้น 0 → 10</small></th><th>ชุดปุยเมฆ<br><small>ขั้น 0 → 10</small></th></tr>
+        <tr><td><b>อานม้า</b></td><td>ป้องกัน +1–4</td><td>อานม้าโจมตีเบา: โจมตี +2 → +50</td><td>สายโจมตี: โจมตี +4 → +80<br>สายปัญญา: ปัญญา +4 → +80<br><small>บัตรเลือกอานม้าปุยเมฆ</small></td></tr>
+        <tr><td><b>แส้ม้า</b></td><td>โจมตี +1–4</td><td>แส้ม้าปัญญาเบา: ปัญญา +2 → +50</td><td>สายโจมตี: โจมตี +4 → +80<br>สายปัญญา: ปัญญา +4 → +80<br><small>บัตรเลือก “อานม้าปุยเมฆ” อีกใบ (ชื่อแปลผิดใน 1.8 ที่จริงเป็นแส้ม้า)</small></td></tr>
+        <tr><td><b>โกลนม้า</b></td><td>HP +10 → +200</td><td>โกลนม้าป้องกันเบา: ป้องกัน +2 → +50</td><td>“เกือกม้าปุยเมฆ” สายป้องกัน: +4 → +80<br>สาย HP: +20 → +650<br><small>ใส่ช่องโกลน (ชื่อแปลผิด) · บัตรเลือก “ทีวีสตาร์” (ชื่อแปลผิด)</small></td></tr>
+        <tr><td><b>เกือกม้า</b></td><td>SP +5 → +25</td><td>เกือกม้ากายเบา: HP +10 → +400</td><td>กีบม้าปุยเมฆ สาย HP: +20 → +650<br>สายป้องกัน: +4 → +80<br><small>ไม่มีบัตรเลือก</small></td></tr>
+        <tr><td><b>บังเหียน</b></td><td>ปัญญา +1–4</td><td>บังเหียนพลังงานเบา: SP +5 → +200</td><td>สาย SP: +10 → +320<br>สายป้องกัน: +4 → +80<br><small>ไม่มีบัตรเลือก</small></td></tr>
+      </table></div>
+      <p><b>ที่มาบนเกมจริง:</b> ชุดวิวัฒนาการเบาทุกชิ้นได้จากหอนกยูงชั้น 22 (ถุงของขวัญของแต่ละชิ้น 20%) ชุดปุยเมฆได้จากห่อปุยเมฆ (แพ็กเติมเงิน) · <b>บน server นี้:</b> ทุกชิ้นได้จากกิจกรรมเดียวกับอานม้าตามกล่องสรุปด้านบน ส่วนบัตรเลือกปุยเมฆทั้ง 3 ใบ (อานม้า แส้ม้า โกลนม้า) อยู่ในกลุ่มสูง · ขึ้นขั้นใช้ม้วนวิวัฒนาการของช่องนั้น ค่าเงินเท่ากันทุกช่อง</p>
+      <h3>ถุงนำโชคอุปกรณ์สัตว์ขี่ หาได้จากไหน</h3>
+      <p><b>เกมจริง (1.8):</b> ข้อมูลใน client <b>ไม่มีที่มาของถุงทั้ง 3 ใบเลย</b> ไม่มีในร้าน NPC ห้าง ดรอป หรือกล่องอื่น (ผมค้นทุกตาราง .dat แล้ว) แปลว่าเกมจริงแจกจากกิจกรรมฝั่ง server ของผู้ให้บริการ ซึ่งไม่มีข้อมูลให้ดู</p>
+      <p><b>server นี้:</b> ได้จากรางวัลสุ่มของกิจกรรมด้านล่าง กิจกรรมแต่ละอย่างสุ่มจากกลุ่มรางวัลระดับหนึ่ง และกลุ่มที่สูงกว่าสุ่มได้ของกลุ่มที่ต่ำกว่าด้วย</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กิจกรรม</th><th>ใครได้</th><th>กลุ่ม</th><th>ถุงที่มีโอกาสได้</th></tr>
+        <tr><td>ดันเจี้ยน (ชนะ)</td><td>ตัวละครเลเวล 1–80</td><td>ต้น</td><td><img class="ii" src="img/i8342.png" alt="">ทั่วไป</td></tr>
+        <tr><td>ดันเจี้ยน (ชนะ)</td><td>เลเวล 81–150</td><td>กลาง</td><td>ทั่วไป, <img class="ii" src="img/i8340.png" alt="">ปานกลาง</td></tr>
+        <tr><td>ดันเจี้ยน (ชนะ)</td><td>เลเวลเกิน 150 หรือเกิดใหม่แล้ว</td><td>สูง</td><td>ทั่วไป, ปานกลาง, <img class="ii" src="img/i8341.png" alt="">ยอดเยี่ยม</td></tr>
+        <tr><td>ศึกตีเมือง</td><td>ทุกคนที่มีแต้ม / อันดับ 1–3 และฝ่ายที่ครองเมือง สุ่มเพิ่ม</td><td>กลาง / สูง</td><td>ทั่วไป, ปานกลาง / + ยอดเยี่ยม</td></tr>
+        <tr><td>บอสกองทัพ</td><td>ทุกคนที่ตีบอส / 3 อันดับดาเมจสูงสุด สุ่มเพิ่ม</td><td>กลาง / สูง</td><td>ทั่วไป, ปานกลาง / + ยอดเยี่ยม</td></tr>
+      </table></div>
+      <p>ดันเจี้ยนทีมสุ่ม 2 ครั้ง โอกาสได้ถุงต่อการสุ่มหนึ่งครั้งไม่สูง เพราะสุ่มรวมกับของหลอมอีกหลายสิบอย่าง</p>
+      <h3>บัตรเลือกอานม้าปุยเมฆ หาได้จากไหน</h3>
+      <p><img class="ii" src="img/i8577.png" alt=""><b>บัตรเลือกอานม้าปุยเมฆ</b> ใช้แล้วเลือกได้เองว่าจะเอา <b>อานม้าปุยเมฆสายโจมตี</b> (โจมตี +4 → +80) หรือ <b>สายปัญญา</b> (ปัญญา +4 → +80)</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th></th><th>ที่มา</th></tr>
+        <tr><td>เกมจริง (1.8)</td><td>1) <b>ห่ออานม้าปุยเมฆ</b> (แพ็กเติมเงิน) เปิดได้บัตรนี้ 1 ใบ + ม้วนวิวัฒนาการอานม้า 15 ม้วน<br>2) รางวัลภารกิจ <b>Battle Pass</b> 1 ข้อ: “จำนวนที่ทำสำเร็จ 115 รอบ” (ข้อมูลไม่ได้บอกว่านับรอบของกิจกรรมอะไร)</td></tr>
+        <tr><td>server นี้</td><td>อยู่ในกลุ่มรางวัล<b>สูง</b> (ดันเจี้ยนเลเวลเกิน 150 หรือเกิดใหม่, ศึกตีเมืองอันดับ 1–3 หรือฝ่ายที่ครองเมือง, บอสกองทัพ 3 อันดับแรก) และสุ่มได้อานม้าปุยเมฆขั้น 0 ตรงๆ ด้วย (บัตรเลือกปุยเมฆของแส้ม้าและโกลนม้าก็อยู่ในกลุ่มนี้) · ห่ออานม้าปุยเมฆและ Battle Pass ยังไม่มีบน server นี้</td></tr>
+      </table></div>
+      <p><b>วิธีใช้:</b> กดใช้บัตรในกระเป๋า → หน้าต่างแสดงอานม้า 2 สาย → เลือก 1 สาย → ได้อานม้าขั้น 0 แล้วนำไปวิวัฒนาการต่อได้ถึงขั้น 10</p>
+      <p><b>สรุป:</b> อานม้าที่คุ้มที่สุดคือ<b>ชุดวิวัฒนาการ</b> (โจมตีเบา, ปุยเมฆ) เพราะอัปได้ถึงขั้น 10 ส่วนชุดตามคุณภาพจากถุงนำโชคใช้ได้แค่ขั้น 0</p>
+
+      <h3>บน server นี้หาได้จาก</h3>
+      <p>อุปกรณ์ม้าอยู่ในกลุ่มรางวัลของหลอม (ดูหน้า <b>หลอม</b> → “หาไอเทมหลอมได้จากไหน”) ได้จาก ดันเจี้ยน, ศึกตีเมือง, บอสกองทัพ</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กลุ่มรางวัล</th><th>อุปกรณ์ม้าที่สุ่มได้</th></tr>
+        <tr><td>ต้น</td><td>ถุงนำโชคอุปกรณ์สัตว์ขี่ทั่วไป (น้ำหนัก 4), ม้วนวิวัฒนาการทั้ง 5 ช่อง (3)</td></tr>
+        <tr><td>กลาง</td><td>ถุงนำโชคอุปกรณ์สัตว์ขี่ปานกลาง (3), อานม้าโจมตีเบา / แส้ม้าปัญญาเบา / โกลนม้าป้องกันเบา / เกือกม้ากายเบา / บังเหียนพลังงานเบา (1)</td></tr>
+        <tr><td>สูง</td><td>ถุงนำโชคอุปกรณ์สัตว์ขี่ยอดเยี่ยม (2), ชุดปุยเมฆ 10 ชิ้น ขั้น 0 (1), บัตรเลือกอานม้าปุยเมฆ (1)</td></tr>
+      </table></div>
+      <p><b>ตัวอย่างเส้นทาง:</b> จบดันเจี้ยนได้ “อานม้าโจมตีเบา” → สะสมม้วนวิวัฒนาการอานม้า 10 ม้วน (กลุ่มต้น) + เงิน 124,500 → วิวัฒนาการ 10 ครั้งเป็นขั้น 10 (โจมตี +50)</p>
+      <div class="note">ใส่อุปกรณ์ม้าในกลุ่มรางวัล และน้ำหนักโอกาส เป็นกฎที่ server ตั้งเองชั่วคราว (1.8 ไม่มีที่มาที่ server นี้ใช้ได้) · ชุดตามคุณภาพขั้น 1–10 และคุณภาพสุดยอด ยังหาไม่ได้ · เมื่อทำหอนกยูงเสร็จ (ดูหน้า <b>หอนกยูง</b>) อาจเอาอุปกรณ์ม้าออกจากกลุ่มรางวัลนี้</div>
+
+      <h2>รวบรวม: ลักษณะพาหนะทั้งหมด</h2>
+    </div>
+    <div class="filters">
+      <input type="search" id="mtq" placeholder="ค้นหาชื่อพาหนะ">
+      <select id="mts"><option value="">ทุกที่มา</option></select>
+      <label><input type="checkbox" id="mtc"> จับได้</label>
+    </div>
+    <div class="count" id="mtcount"></div>
+    <div class="grid" id="mtlist"></div>
+  </section>
+
+  <section class="page" id="forge">
+    <div class="prose">
+      <h2>หน้าหลอม: ภาพรวม</h2>
+      <p>เปิดจากปุ่ม <b>หลอม</b> บนจอ ด้านซ้ายมีแท็บ 10 แท็บ เลื่อนลงเพื่อดูแท็บล่าง หน้าหลอมรับเฉพาะของที่อยู่<b>ในกระเป๋า</b> อุปกรณ์ที่ใส่อยู่ต้องถอดก่อน</p>
+      <div class="toc">
+        <a href="#f-merge">หลอม</a><a href="#f-gem">หินวิเศษ</a><a href="#f-feather">ขนนก</a><a href="#f-pearl">ไข่มุก</a><a href="#f-tg">เทียนก๊วน</a>
+        <a href="#f-remove">กำจัดทิ้ง</a><a href="#f-evo">วิวัฒนาการ</a><a href="#f-xweap">เสริมแกร่ง</a><a href="#f-up">อัปเกรด</a><a href="#f-affix">ล้างหลอม</a><a href="#f-grow">เติบโตพลังวิญญาณ</a><a href="#f-src">หาไอเทมได้จากไหน</a>
+      </div>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>แท็บ</th><th>ใช้ทำอะไร</th><th>ใส่อะไร</th><th>บน server นี้</th></tr>
+        <tr><td><b>หลอม</b></td><td>รวมขนนกระดับเดียวกัน 3 อัน ได้ระดับถัดไป</td><td>ขนนก ×3</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>หินวิเศษ</b></td><td>ฝังหินเพิ่มค่าเดียว อัปได้ถึงระดับ 15</td><td>หิน + อุปกรณ์ (+ ยันต์)</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>ขนนก</b></td><td>ติดธาตุ ทุกค่าบวกของชิ้นนั้นเพิ่มขึ้น</td><td>อุปกรณ์ + ขนนก</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>ไข่มุก</b></td><td>ฝังมุกกันสถานะผิดปกติ</td><td>อุปกรณ์ + มุก</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>เทียนก๊วน</b></td><td>อัปตราเทียนก๊วน 0–15</td><td>ยันต์เทียนก๊วน + ตรา (+ หยก)</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>กำจัดทิ้ง</b></td><td>ลบหินหรือมุกออกจากอุปกรณ์</td><td>อุปกรณ์ + คำสั่งกำจัด</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>วิวัฒนาการ</b></td><td>เปลี่ยนอุปกรณ์ม้าหรือแฟชันเป็นขั้นถัดไป</td><td>ของ + ม้วน/ตำรา + เงิน</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>เสริมแกร่ง</b></td><td>อัปอาวุธพิเศษของขุนพล</td><td>อาวุธพิเศษชิ้นเดียวกัน ×2</td><td><span class="todo">ใช้ไม่ได้ (1.8 ไม่มีข้อมูล)</span></td></tr>
+        <tr><td><b>อัปเกรด</b></td><td>อัปขั้นอุปกรณ์สีฟ้า/ม่วง/แดง 0–15</td><td>อุปกรณ์ + หินอัปเกรด (+ ม้วนพรม, ยันต์อวยพร)</td><td><span class="ok">ใช้ได้</span></td></tr>
+        <tr><td><b>ล้างหลอม</b></td><td>สุ่มค่าเสริมให้อุปกรณ์ที่อัปเกรดถึง +5/+10/+15</td><td>อุปกรณ์ + ยันต์ล้างหลอม</td><td><span class="ok">ใช้ได้</span></td></tr>
+      </table></div>
+      <div class="note"><b>ลำดับที่แนะนำสำหรับอุปกรณ์ 1 ชิ้น:</b> ติดขนนก → ฝังหินวิเศษ → ฝังมุก → อัปเกรด → ล้างหลอม · ทุกอย่างเก็บแยกกันในชิ้นเดียว และบวกค่าพร้อมกัน</div>
+    </div>
+
+    <div class="prose" id="f-merge">
+      <h2>1. หลอม (รวมขนนก)</h2>
+      <figure class="shot"><img src="img/forge/merge.jpg" alt="แท็บหลอม" loading="lazy"><figcaption>แท็บหลอม: ช่องบน 3 ช่องใส่ขนนก ช่องล่างคือผลลัพธ์</figcaption></figure>
+      <ol>
+        <li>ใส่ขนนก<b>ระดับเดียวกัน</b> 3 อันในช่องบน</li>
+        <li>กด <b>หลอม</b> ได้ขนนกระดับถัดไป 1 อัน ทั้ง 3 อันจะหายไป</li>
+      </ol>
+      <p><b>ตัวอย่าง:</b> <img class="ii" src="img/i3410.png" alt="">ขนนกธาตุดิน 1 ×3 → <img class="ii" src="img/i3414.png" alt="">ขนนกธาตุดิน 2 ×1 · ถ้าใส่ต่างธาตุกัน (ระดับเดียวกัน) จะได้ธาตุใดธาตุหนึ่งในสามอันนั้น</p>
+      <p>ขนนกระดับ 5 ต้องใช้ขนนกระดับ 1 ทั้งหมด 3⁴ = <b>81 อัน</b></p>
+    </div>
+
+    <div class="prose" id="f-gem">
+      <h2>2. หินวิเศษ</h2>
+      <figure class="shot"><img src="img/forge/gem.jpg" alt="แท็บหินวิเศษ" loading="lazy"><figcaption>แท็บหินวิเศษ: หินช่องซ้าย ยันต์ช่องขวา อุปกรณ์ช่องล่าง ด้านบนขึ้นตัวอย่าง “1 ขั้น: [ว่องไว] + [1]”</figcaption></figure>
+      <ol>
+        <li>ใส่หินในช่องซ้าย “หินศักดิ์สิทธิ์” และอุปกรณ์ในช่องล่าง “สวมใส่”</li>
+        <li>ช่องขวา “ยันต์” จะใส่หรือไม่ก็ได้</li>
+        <li>กด <b>หินวิเศษ</b> ถ้าสำเร็จ ระดับหินบนอุปกรณ์ +1</li>
+      </ol>
+      <h3>ชนิดหิน (ช่องซ้าย)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>หิน</th><th>เพิ่มค่า</th><th>ถ้าล้มเหลว</th></tr>
+        <tr><td><img class="ii" src="img/i8779.png" alt="">หินวิเศษปัญญา / <img class="ii" src="img/i8778.png" alt="">โจมตี / ป้องกัน / กาย / พลังงาน / ว่องไว</td><td>ค่านั้นตามตารางระดับ</td><td>ระดับลด 1</td></tr>
+        <tr><td><img class="ii" src="img/i8795.png" alt="">หินวิเศษคริติคอล</td><td>โอกาสตีแรง 1.5 เท่า (ใส่ได้เฉพาะอาวุธ)</td><td>ระดับลด 1</td></tr>
+        <tr><td>หินอวยพร ปัญญา / โจมตี / ป้องกัน / กาย / พลังงาน / ว่องไว / คริติคอล</td><td>เหมือนหินวิเศษชนิดเดียวกัน</td><td><b>ระดับไม่ลด</b></td></tr>
+        <tr><td><img class="ii" src="img/i8780.png" alt="">มุกบริสุทธิ์ (3), หินบริสุทธิ์ (5), ผลึกอธิษฐาน (7), คำอธิษฐานภูต (10), พรเทพสวรรค์ (12), พระคุ้มครอง (15)</td><td>ตั้งระดับหินเป็นเลขในวงเล็บทันที สำเร็จแน่นอน<br>อุปกรณ์ต้องมีหินอยู่แล้ว และเลขต้องสูงกว่าระดับเดิม</td><td>-</td></tr>
+      </table></div>
+      <h3>ยันต์ (ช่องขวา)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ยันต์</th><th>ผล</th></tr>
+        <tr><td><img class="ii" src="img/i8679.png" alt="">ยันต์เทียนจี / ยันต์เทียนจีแท้</td><td>โอกาสสำเร็จ +10%</td></tr>
+        <tr><td><img class="ii" src="img/i8680.png" alt="">ยันต์เทียนซือ / ยันต์เทียนซือแท้</td><td>โอกาสสำเร็จ +20%</td></tr>
+        <tr><td><img class="ii" src="img/i8681.png" alt="">ยันต์เทพสวรรค์ I (ถึงระดับ 9) / II (ถึง 14) / 12 ชั้น / 0 ชั้น, <img class="ii" src="img/i8684.png" alt="">ยันต์สวรรค์อวยพร, ยันต์เทพอวยพร</td><td>ล้มเหลวแล้ว<b>ระดับไม่ลด</b> ใช้ได้ถึงระดับที่กำหนดเท่านั้น</td></tr>
+      </table></div>
+      <h3>ค่าที่ได้และโอกาสสำเร็จ</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ระดับ</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+        <tr><td>ปัญญา โจมตี ป้องกัน กาย พลังงาน ว่องไว</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td><td>+5</td><td>+7</td><td>+9</td><td>+11</td><td>+13</td><td>+15</td><td>+18</td><td>+21</td><td>+24</td><td>+27</td><td>+30</td></tr>
+        <tr><td>คริติคอล (%)</td><td>0.5</td><td>1</td><td>1.5</td><td>2</td><td>2.5</td><td>3.5</td><td>4.5</td><td>5.5</td><td>6.5</td><td>7.5</td><td>9</td><td>10.5</td><td>12</td><td>13.5</td><td>15</td></tr>
+        <tr><td>โอกาสอัปขึ้นระดับนี้ (ไม่ใส่ยันต์)</td><td>100%</td><td>94%</td><td>88%</td><td>82%</td><td>76%</td><td>70%</td><td>64%</td><td>58%</td><td>52%</td><td>46%</td><td>40%</td><td>34%</td><td>28%</td><td>22%</td><td>16%</td></tr>
+      </table></div>
+      <p><b>ตัวอย่าง:</b> มงกุฎมีหินว่องไวระดับ 5 (+5) จะอัปเป็นระดับ 6 โอกาสปกติ 70% ใส่ยันต์เทียนซือ (+20%) เป็น <b>90%</b> · สำเร็จได้ว่องไว <b>+7</b> (ไม่ใช่ 5+7) · ล้มเหลวด้วยหินวิเศษ ระดับลดเหลือ 4 (+4) · ล้มเหลวด้วยหินอวยพร ระดับยังเป็น 5</p>
+      <p><b>อีกตัวอย่าง:</b> ใช้ <img class="ii" src="img/i8780.png" alt="">หินบริสุทธิ์ (5) กับมงกุฎที่มีหินว่องไวระดับ 2 → ระดับกลายเป็น 5 ทันที ได้ +5</p>
+      <figure class="shot"><img src="img/forge/tooltip.jpg" alt="ข้อมูลมงกุฎ" loading="lazy"><figcaption>กดดูอุปกรณ์จะเห็นบรรทัดหิน เช่น “[3 ชั้น] [ว่องไว] + [3]”</figcaption></figure>
+    </div>
+
+    <div class="prose" id="f-feather">
+      <h2>3. ขนนก (ติดธาตุ)</h2>
+      <ol>
+        <li>แท็บ <b>ขนนก</b>: ใส่อุปกรณ์กับขนนก แล้วกดติด ขนนกจะหายไป อุปกรณ์ได้ธาตุและระดับของขนนก</li>
+        <li>อุปกรณ์ 1 ชิ้นติดได้ 1 อัน ถ้าติดใหม่จะ<b>ทับของเดิม</b></li>
+      </ol>
+      <p><b>บวกยังไง:</b> ถ้าธาตุขนนก<b>ตรงกับธาตุคนใส่</b> ทุกค่าบวกของชิ้นนั้นเพิ่มเท่ากับระดับขนนก ค่าที่ติดลบไม่เพิ่ม ถ้าธาตุไม่ตรง ติดได้แต่ไม่ได้ค่าอะไร</p>
+      <p><b>ตัวอย่าง:</b> ไม้เท้ายุทธการทองไฟ ให้ปัญญา +42 ว่องไว +6 · ติด<img class="ii" src="img/i3414.png" alt="">ขนนกธาตุไฟ 2 ให้ตัวละครธาตุไฟ ได้ปัญญา <b>+44</b> ว่องไว <b>+8</b></p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>มีขนนกระดับ 1 สามอัน ทำแบบไหนคุ้มกว่า</th><th>ผลรวม (อุปกรณ์ชิ้นละ 2 ค่าบวก)</th></tr>
+        <tr><td>ติด 3 ชิ้น ชิ้นละระดับ 1</td><td><b>+6</b></td></tr>
+        <tr><td>รวมเป็นระดับ 2 แล้วติดชิ้นเดียว</td><td>+4</td></tr>
+      </table></div>
+      <p>จึงควร<b>ติดระดับ 1 ให้ครบทุกชิ้นก่อน</b> แล้วค่อยรวมเป็นระดับสูงทีหลัง · ขนนกชื่อพิเศษ เช่น ขนเทพปฐพี (ดิน 1), ขนเพลิงทิพย์ (ไฟ 1), เกล็ดมังกรฟ้า (ดิน 2), ขนนกหงษ์ไฟ (ไฟ 2) ใช้เหมือนขนนกธรรมดาระดับนั้น</p>
+    </div>
+
+    <div class="prose" id="f-pearl">
+      <h2>4. ไข่มุก (กันสถานะผิดปกติ)</h2>
+      <ol>
+        <li>แท็บ <b>ไข่มุก</b>: ใส่อุปกรณ์กับมุก แล้วกดฝัง สำเร็จทุกครั้ง มุกจะหายไป</li>
+        <li>อุปกรณ์ 1 ชิ้นฝังได้ 1 มุก ถ้าจะเปลี่ยนต้องลบมุกเดิมในแท็บ <b>กำจัดทิ้ง</b> ก่อน</li>
+      </ol>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>มุก</th><th>กัน</th><th>โอกาสกัน</th></tr>
+        <tr><td><img class="ii" src="img/i3966.png" alt="">มุกต้านต้นไม้ / มุกต้านน้ำแข็ง / ต้านลมสลาตัน</td><td>สกิลผนึกต้นไม้ / น้ำแข็ง / ลม</td><td rowspan="3">มุกธรรมดา <b>50%</b><br>ยอดมุก <b>80%</b><br>ใส่หลายชิ้นชนิดเดียวกัน % บวกกัน สูงสุด 100%</td></tr>
+        <tr><td>ต้านโจมตีสลบ / มุกต้านหลับไหล</td><td>สลบ / หลับ</td></tr>
+        <tr><td>ต้านปล่อยพิษ / มุกต้านสับสน</td><td>พิษ / สับสน</td></tr>
+      </table></div>
+      <p><b>ตัวอย่าง:</b> ฝังมุกต้านสับสนในหมวกและชุด (50% + 50%) = กันสับสน <b>100%</b> · ฝังยอดมุกต้านสับสนชิ้นเดียว = 80%</p>
+    </div>
+
+    <div class="prose" id="f-tg">
+      <h2>5. เทียนก๊วน (อัปตรา)</h2>
+      <figure class="shot"><img src="img/forge/tianguan.jpg" alt="แท็บเทียนก๊วน" loading="lazy"><figcaption>แท็บเทียนก๊วน: ยันต์ช่องซ้าย หยกอวยพรช่องขวา ตราช่องล่าง</figcaption></figure>
+      <p><b>ตราเทียนก๊วน</b> (<img class="ii" src="img/i4342.png" alt="">ตราโจมตี / ตราปัญญา / ตราวิชา) ใส่ในช่องอุปกรณ์พิเศษ อัปได้ 0–15 ค่าที่ได้ขึ้นกับระดับ (ไม่ได้คิดจากค่าในข้อมูลไอเทม)</p>
+      <ol>
+        <li>ใส่ <img class="ii" src="img/i2500.png" alt="">ยันต์เทียนก๊วน 1 ใบต่อการอัป 1 ครั้ง</li>
+        <li>ช่องอวยพรใส่หยกได้ เพิ่มโอกาส และ<b>ถ้าล้มเหลวระดับไม่ลด</b>: <img class="ii" src="img/i1807.png" alt="">หยกสีรุ้ง +10%, หยกสีดำ +20%, หยกสีแดง +60%, <img class="ii" src="img/i1810.png" alt="">หยกของเทพ +100%</li>
+        <li>“ทดสอบขั้นที่กำหนด 8 / 9 / 10” ตั้งระดับตราเป็นเลขนั้นทันที</li>
+      </ol>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ตราโจมตีเทียนก๊วน ระดับ</th><th>0</th><th>1</th><th>5</th><th>10</th><th>15</th></tr>
+        <tr><td>โจมตี</td><td>+1</td><td>+2</td><td>+10</td><td>+30</td><td>+60</td></tr>
+        <tr><td>HP</td><td>+30</td><td>+30</td><td>+70</td><td>+200</td><td>+400</td></tr>
+      </table></div>
+      <p><b>โอกาสสำเร็จ:</b> เริ่ม 100% ลดระดับละ 6% (ต่ำสุด 10%) บวก % ของหยก · ล้มเหลวโดยไม่มีหยก ระดับลด 1</p>
+      <p><b>ตัวอย่าง:</b> ตราระดับ 9 อัปเป็น 10: โอกาส 100 − 6×9 = 46% · ใส่หยกสีดำ (+20%) เป็น <b>66%</b> และถ้าพลาดก็ยังอยู่ระดับ 9</p>
+    </div>
+
+    <div class="prose" id="f-remove">
+      <h2>6. กำจัดทิ้ง (ลบหิน / มุก)</h2>
+      <ol>
+        <li>ใส่อุปกรณ์ + คำสั่งกำจัด แล้วกดยืนยัน คำสั่งจะหายไป 1 ใบ</li>
+        <li><img class="ii" src="img/i8699.png" alt="">คำสั่งกำจัดหินหลอม: ลบหินวิเศษออก (ระดับหินหายด้วย)</li>
+        <li><img class="ii" src="img/i8700.png" alt="">คำสั่งกำจัดมุกประดับ: ลบมุกออก จะได้ฝังมุกชนิดใหม่ได้</li>
+      </ol>
+      <p><b>ตัวอย่าง:</b> หมวกมีหินว่องไวระดับ 6 แต่อยากเปลี่ยนเป็นหินปัญญา → ใช้คำสั่งกำจัดหินหลอม แล้วเริ่มฝังหินปัญญาจากระดับ 1 ใหม่ · ขนนกลบไม่ได้ (ข้อมูล 1.8 ไม่มีไอเทมลบขนนก) ให้ติดขนนกอันใหม่ทับแทน</p>
+    </div>
+
+    <div class="prose" id="f-evo">
+      <h2>7. วิวัฒนาการ</h2>
+      <p>ใส่ของ + วัสดุ + เงิน ได้ของชิ้นใหม่ตามสูตรในข้อมูล 1.8 (1,672 สูตร) ของชิ้นใหม่<b>เก็บหิน ขนนก และค่าที่หลอมไว้</b>ของชิ้นเดิม</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ของ</th><th>วัสดุ</th><th>เงิน</th><th>ได้</th></tr>
+        <tr><td>อานม้าโจมตีเบา</td><td><img class="ii" src="img/i6021.png" alt="">ม้วนวิวัฒนาการอานม้า</td><td>500</td><td>อานม้าโจมตีเบาขั้น 1</td></tr>
+        <tr><td>อานม้าโจมตีเบาขั้น 1</td><td>ม้วนวิวัฒนาการอานม้า</td><td>1,000</td><td>ขั้น 2</td></tr>
+        <tr><td>ขั้น 2 → 3 → 4 → 5 …</td><td>ม้วนเดิม</td><td>2,000 / 3,000 / 5,000 / 8,000 / 10,000 …</td><td>ขั้นถัดไป</td></tr>
+        <tr><td>ชิ้นแฟชัน</td><td><img class="ii" src="img/i2284.png" alt="">ตำราออกแบบแฟชั่น หรือ <img class="ii" src="img/i4184.png" alt="">กระจกออกแบบแฟชั่น</td><td>200,000</td><td>แบบแฟชันใหม่ตามสูตร</td></tr>
+      </table></div>
+      <p><b>ม้วนของอุปกรณ์ม้าแต่ละชิ้น:</b> อานม้า → ม้วนวิวัฒนาการอานม้า · แส้ม้า → ม้วนแส้ม้า · โกลนม้า → ม้วนโกลนม้า · เกือกม้า → ม้วนเกือกม้า · บังเหียน → ม้วนบังเหียน</p>
+      <p><b>ตัวอย่างที่ทดสอบแล้ว:</b> อานม้า + ม้วนวิวัฒนาการอานม้า + 500 เงิน → อานม้าขั้น 1 แล้วใส่ให้ม้าในหน้าต่างพาหนะ แท็บสวมใส่</p>
+    </div>
+
+    <div class="prose" id="f-xweap">
+      <h2>8. เสริมแกร่ง (อาวุธพิเศษ)</h2>
+      <figure class="shot"><img src="img/forge/xweap.jpg" alt="แท็บเสริมแกร่ง" loading="lazy"><figcaption>แท็บเสริมแกร่ง: รายการด้านขวาว่างเสมอใน 1.8</figcaption></figure>
+      <p>แท็บนี้ใช้รวมอาวุธพิเศษของขุนพล (2 ชิ้นเดียวกันที่ขั้นเท่ากัน → ขั้น +1) แต่ตารางอาวุธพิเศษใน 1.8 (<code>ExclusiveWeapon_C.dat</code>) <b>ว่าง ไม่มีสักรายการ</b> เกมจึงไม่แสดงไอเทมให้เลือก แท็บนี้เป็นของที่เหลืออยู่ใน client และใช้งานไม่ได้</p>
+    </div>
+
+    <div class="prose" id="f-up">
+      <h2>9. อัปเกรด (อัปขั้น 0–15)</h2>
+      <figure class="shot"><img src="img/forge/upgrade.jpg" alt="แท็บอัปเกรด" loading="lazy"><figcaption>อัปมงกุฎ +4 → +5: ช่องกลาง “ยุทธภัณฑ์เดียวกัน” ใส่มงกุฎอีกชิ้น ช่องม้วนพรมใส่ม้วนพรมเทพคุ้มครอง อัตราขึ้นเป็น 100%</figcaption></figure>
+      <p>ใช้ได้กับอุปกรณ์ที่มีแถวอัปเกรดในข้อมูล 1.8 คืออุปกรณ์<b>สีฟ้า ม่วง แดง</b> เท่านั้น สีขาวและเขียวอัปไม่ได้ (ไม่ขึ้นในรายการ)</p>
+      <ol>
+        <li>ใส่อุปกรณ์ในช่องสวมใส่</li>
+        <li>วัสดุ: ขั้นปกติใช้ <img class="ii" src="img/i1613.png" alt="">หินอัปเกรด ตามจำนวนในตาราง · ขั้น 4, 9, 14 ต้องใช้<b>อุปกรณ์ชิ้นเดียวกันอีก 1 ชิ้น</b> (ชื่อเดียวกัน) ใส่ช่อง “ยุทธภัณฑ์เดียวกัน”</li>
+        <li>ช่องม้วนพรม (ไม่ใส่ก็ได้) เพิ่มอัตรา</li>
+        <li>ช่องยันต์ (ไม่ใส่ก็ได้) <img class="ii" src="img/i2529.png" alt="">ยันต์อวยพร: ล้มเหลวแล้วขั้นไม่ลด</li>
+      </ol>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>จากขั้น</th><th>อัตรา</th><th>ล้มเหลวแล้วขั้นลด</th><th>วัสดุ</th><th>เงิน</th></tr>
+        <tr><td>0 → 1</td><td>100%</td><td>ลด</td><td>หินอัปเกรด ×10</td><td>1,000</td></tr>
+        <tr><td>1 → 2</td><td>100%</td><td>ลด</td><td>หินอัปเกรด ×20</td><td>2,000</td></tr>
+        <tr><td>2 → 3</td><td>100%</td><td>ลด</td><td>หินอัปเกรด ×30</td><td>3,000</td></tr>
+        <tr><td>3 → 4</td><td>100%</td><td>ลด</td><td>หินอัปเกรด ×40</td><td>4,000</td></tr>
+        <tr><td><b>4 → 5</b></td><td>70%</td><td>ลด</td><td><b>อุปกรณ์ชิ้นเดียวกัน ×1</b></td><td>5,000</td></tr>
+        <tr><td>5 → 6</td><td>50%</td><td><b>ไม่ลด</b></td><td>หินอัปเกรด ×60</td><td>6,000</td></tr>
+        <tr><td>6 → 7</td><td>50%</td><td>ลด</td><td>หินอัปเกรด ×70</td><td>7,000</td></tr>
+        <tr><td>7 → 8</td><td>50%</td><td>ลด</td><td>หินอัปเกรด ×80</td><td>8,000</td></tr>
+        <tr><td>8 → 9</td><td>33%</td><td>ลด</td><td>หินอัปเกรด ×90</td><td>9,000</td></tr>
+        <tr><td><b>9 → 10</b></td><td>60%</td><td>ลด</td><td><b>อุปกรณ์ชิ้นเดียวกัน ×1</b></td><td>10,000</td></tr>
+        <tr><td>10 → 11</td><td>33%</td><td><b>ไม่ลด</b></td><td>หินอัปเกรด ×110</td><td>11,000</td></tr>
+        <tr><td>11 → 12</td><td>33%</td><td>ลด</td><td>หินอัปเกรด ×120</td><td>12,000</td></tr>
+        <tr><td>12 → 13</td><td>20%</td><td>ลด</td><td>หินอัปเกรด ×130</td><td>13,000</td></tr>
+        <tr><td>13 → 14</td><td>20%</td><td>ลด</td><td>หินอัปเกรด ×140</td><td>14,000</td></tr>
+        <tr><td><b>14 → 15</b></td><td>50%</td><td>ลด</td><td><b>อุปกรณ์ชิ้นเดียวกัน ×1</b></td><td>15,000</td></tr>
+      </table></div>
+      <h3>ม้วนพรม (เพิ่มอัตรา)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ม้วนพรม</th><th>เพิ่มอัตรา</th><th>ใช้ได้ตั้งแต่ขั้น</th></tr>
+        <tr><td><img class="ii" src="img/i1892.png" alt="">ม้วนพรมมหัศจรรย์</td><td>+10%</td><td>4</td></tr>
+        <tr><td><img class="ii" src="img/i1895.png" alt="">ม้วนพรมอวยพร</td><td>+20%</td><td>4</td></tr>
+        <tr><td><img class="ii" src="img/i1893.png" alt="">ม้วนพรมเทพคุ้มครอง</td><td>+30%</td><td>4</td></tr>
+        <tr><td><img class="ii" src="img/i1894.png" alt="">ม้วนพรมโชคลาภ</td><td>+40%</td><td>10</td></tr>
+      </table></div>
+      <p>อัตรารวม = อัตราของขั้น + ม้วนพรม (สูงสุด 100%) · ม้วนพรมและยันต์อวยพรหายไปทุกครั้งที่กด ไม่ว่าสำเร็จหรือไม่</p>
+      <h3>ได้ค่าอะไร</h3>
+      <p>แต่ละอุปกรณ์มี 2 ค่าที่โตตามขั้น ขึ้นกับชนิดช่อง ค่าหลักของชิ้น และสี ค่าในตารางเป็น<b>ค่ารวมของขั้นนั้น</b> ไม่ต้องบวกสะสม</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th><img class="ii" src="img/i7015.png" alt="">มงกุฎยุทธการทอง(ไฟ) ขั้น</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+        <tr><td>ปัญญา</td><td>+1</td><td>+2</td><td>+3</td><td>+4</td><td>+6</td><td>+8</td><td>+10</td><td>+12</td><td>+14</td><td>+17</td><td>+20</td><td>+23</td><td>+27</td><td>+32</td><td>+38</td></tr>
+        <tr><td>ป้องกัน</td><td>0</td><td>0</td><td>+1</td><td>+2</td><td>+4</td><td>+5</td><td>+7</td><td>+9</td><td>+11</td><td>+14</td><td>+17</td><td>+20</td><td>+23</td><td>+26</td><td>+30</td></tr>
+      </table></div>
+      <p><b>ตัวอย่างที่ทดสอบแล้ว:</b> มงกุฎ +4 → +5 อัตรา 70% ใส่มงกุฎชิ้นที่สองในช่อง “ยุทธภัณฑ์เดียวกัน” และม้วนพรมเทพคุ้มครอง (+30%) = <b>100%</b> เสียเงิน 5,000 ได้ +5: ปัญญา +6 ป้องกัน +4 และเปิดช่องล้างหลอมช่องที่ 1</p>
+      <p><b>ตัวอย่างการวางแผน:</b> ขั้น 8 → 9 อัตราแค่ 33% และล้มเหลวแล้วลดเหลือ 7 → ใส่ม้วนพรมโชคลาภไม่ได้ (ต้องขั้น 10 ขึ้นไป) ใส่ม้วนพรมเทพคุ้มครอง (+30%) เป็น 63% และใส่ยันต์อวยพรกันขั้นลด</p>
+    </div>
+
+    <div class="prose" id="f-affix">
+      <h2>10. ล้างหลอม (สุ่มค่าเสริม)</h2>
+      <figure class="shot"><img src="img/forge/affix.jpg" alt="แท็บล้างหลอม" loading="lazy"><figcaption>ล้างหลอมช่อง 1 ของมงกุฎ +5: ซ้ายคือค่าเดิม ขวาคือค่าที่สุ่มได้ (ดิน +5) ช่อง 2 และ 3 ยังล็อกอยู่</figcaption></figure>
+      <p>อุปกรณ์ที่อัปเกรดแล้วเปิดช่องค่าเสริม: <b>+5 = 1 ช่อง</b>, <b>+10 = 2 ช่อง</b>, <b>+15 = 3 ช่อง</b> ถ้ายังไม่ถึง +5 อุปกรณ์จะไม่ขึ้นในรายการ</p>
+      <ol>
+        <li>ใส่อุปกรณ์ + <img class="ii" src="img/i2524.png" alt="">ยันต์ล้างหลอม แล้วติ๊กช่องที่จะล้าง</li>
+        <li>กดล้าง ยันต์หาย 1 ใบ ช่องขวาขึ้นค่าที่สุ่มได้</li>
+        <li>เลือก <b>ยืนยันล้างหลอม</b> (ใช้ค่าใหม่) · <b>เก็บค่าเดิม</b> (ทิ้งค่าใหม่) · <b>ล้างหลอมต่อ</b> (สุ่มใหม่ ใช้ยันต์อีกใบ)</li>
+      </ol>
+      <p><img class="ii" src="img/i2523.png" alt=""><b>ยันต์ล็อคคุณสมบัติล้างหลอม</b>: ใส่แทนยันต์ล้างหลอม จะสุ่มได้<b>ค่าชนิดเดิม</b> ของช่องนั้น แต่ค่าตัวเลขใหม่ ใช้ตอนได้ชนิดที่ชอบแล้วแต่อยากได้ตัวเลขสูงขึ้น</p>
+      <h3>สุ่มได้อะไร (ตัวอย่างหมวก)</h3>
+      <p>แต่ละแถวมีค่า 3 ตัว สำหรับช่อง 1 / 2 / 3 (ช่องหลังได้มากกว่า) และมีน้ำหนักโอกาส ตัวเลขยิ่งสูงยิ่งออกยาก</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ค่า</th><th>ช่อง 1</th><th>ช่อง 2</th><th>ช่อง 3</th><th>โอกาส (หมวก)</th></tr>
+        <tr><td>ป้องกัน</td><td>+1 … +6</td><td>+3 … +8</td><td>+5 … +10</td><td>แถวละ 0.7–2.9%</td></tr>
+        <tr><td>โจมตี / ปัญญา</td><td>+2 … +7</td><td>+5 … +10</td><td>+8 … +13</td><td>แถวละ 0.2–1.9%</td></tr>
+        <tr><td>กาย</td><td>+1 … +6</td><td>+3 … +8</td><td>+5 … +10</td><td>แถวละ 0.7–2.9%</td></tr>
+        <tr><td>SP</td><td>+20 … +70</td><td>+50 … +100</td><td>+80 … +150</td><td>แถวละ 0.7–2.9%</td></tr>
+        <tr><td>ธาตุ ดิน / น้ำ / ไฟ / ลม</td><td>+1 … +6</td><td>+3 … +8</td><td>+5 … +10</td><td>แถวละ 0.7–2.9%</td></tr>
+        <tr><td>ธาตุ แสง / มืด</td><td>+1 … +6</td><td>+3 … +8</td><td>+5 … +10</td><td>แถวละ 0.2–1.9%</td></tr>
+      </table></div>
+      <p><b>ตัวอย่างที่ทดสอบแล้ว:</b> มงกุฎ +5 ล้างช่อง 1 สุ่มได้ <b>ดิน +5</b> (ภาพบน) กดยืนยันแล้ว ค่าจะขึ้นในข้อมูลอุปกรณ์เป็นบรรทัดสีส้ม “● หลอม ดิน +5”</p>
+      <p><b>ตัวอย่างค่าเดียวกันคนละช่อง:</b> แถว “ป้องกัน (1, 3, 5)” ถ้าอยู่ช่อง 1 ได้ +1 อยู่ช่อง 3 ได้ +5</p>
+    </div>
+
+    <div class="prose" id="f-grow">
+      <h2>11. ระดับเติบโตพลังวิญญาณ (อุปกรณ์วิญญาณ)</h2>
+      <p>อุปกรณ์บางชุดเป็น<b>อุปกรณ์วิญญาณ</b> (1.8 มีอาวุธ 160 ชิ้น ชุด 191 ชิ้น) เช่น <img class="ii" src="img/i7015.png" alt="">มงกุฎยุทธการทอง, <img class="ii" src="img/i1010.png" alt="">ดาบร้อยชนะ, <img class="ii" src="img/i2111.png" alt="">เกราะทองอุดร ชิ้นพวกนี้<b>โตเองตามการใช้งาน</b> ไม่ต้องใช้วัตถุดิบ ดูระดับได้ที่ข้อมูลอุปกรณ์ บรรทัด “ระดับเติบโตพลังวิญญาณ”</p>
+      <h3>กติกา</h3>
+      <ol>
+        <li><b>ระดับ 0–20</b> ต่อชิ้น</li>
+        <li><b>ได้ค่าเติบโตจากการต่อสู้:</b> ได้ EXP จากการสู้เท่าไร ทุกชิ้นที่ใส่อยู่ได้ค่าเติบโตเท่านั้น ชิ้นที่ขุนพลใส่ก็โต ถ้าขุนพลตัวนั้นลงสู้</li>
+        <li><b>ทุกระดับ = +1 ให้ทุกค่าที่เป็นบวก</b>ของชิ้นนั้น ค่าติดลบไม่เปลี่ยน</li>
+        <li><b>ธาตุต้องตรง:</b> ธาตุของอุปกรณ์ต้องตรงกับธาตุของคนใส่ ไม่ตรงก็ไม่ได้โบนัสจากระดับ (ค่าพื้นฐานยังได้) ยกเว้นอุปกรณ์ธาตุ 5 ใช้ได้ทุกธาตุ</li>
+        <li>ขึ้นระดับมีข้อความแจ้งในเกม</li>
+      </ol>
+      <h3>ค่าเติบโตที่ต้องใช้</h3>
+      <p>ขึ้นระดับ g ใช้ <b>(3 × เลเวลไอเทม + 13 × g)²</b> สะสมต่อกัน</p>
+      <p><b>ตัวอย่าง:</b> <img class="ii" src="img/i7015.png" alt="">มงกุฎยุทธการทอง(ไฟ) เลเวลไอเทม 24 ธาตุไฟ ค่าพื้นฐาน ปัญญา +40 / ว่องไว −10 คนใส่ธาตุไฟ</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ระดับ</th><th>ค่าเติบโตสะสม</th><th>ปัญญา</th><th>ว่องไว</th></tr>
+        <tr><td>0</td><td>0</td><td>+40</td><td>−10</td></tr>
+        <tr><td>1</td><td>7,225</td><td>+41</td><td>−10</td></tr>
+        <tr><td>5</td><td>63,295</td><td>+45</td><td>−10</td></tr>
+        <tr><td>10</td><td>219,865</td><td>+50</td><td>−10</td></tr>
+        <tr><td>20 (สูงสุด)</td><td>981,830</td><td><b>+60</b></td><td>−10</td></tr>
+      </table></div>
+      <p>เทียบ: ดันเจี้ยนค้นหาสมบัติ (Lv81–150) สู้ 1 ครั้งได้ EXP ราว 31,742 → ประมาณ 2 ครั้งถึงระดับ 5, ราว 31 ครั้งถึงระดับ 20 · ถ้าคนใส่ธาตุดิน มงกุฎ(ไฟ) อันนี้ได้ปัญญา +40 ตลอด ไม่ว่าระดับเท่าไร</p>
+      <h3>ความสามารถพิเศษ</h3>
+      <p>บางชิ้นมีโอกาส<b>ว่องไว ×2</b> (ลงมือก่อน) หรือ<b>ดาเมจ ×2</b> ตอนโจมตีปกติ ใส่หลายชิ้นโอกาสรวมกัน สูงสุด 50%</p>
+      <h3>อุปกรณ์วิญญาณหาได้จากไหน</h3>
+      <p>ข้อมูล 1.8 มีอุปกรณ์วิญญาณ 351 ชิ้น <b>ไม่มีร้าน NPC ขาย ไม่มีในห้าง และไม่มีมอนสเตอร์ดรอป</b> ที่มาทั้งหมดเป็นกล่องและแพ็กกิจกรรมของ server จริง (192 ชิ้นไม่มีที่มาเลย)</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ชุด / กลุ่ม</th><th>เกมจริง (1.8) ได้จาก</th></tr>
+        <tr><td><img class="ii" src="img/i7015.png" alt=""><b>ยุทธการทอง</b> และ <b>จิตทรราชทอง</b> (หมวก เสื้อ แขน อาวุธ รองเท้า × 4 ธาตุ)</td><td><b>ห่อของขวัญข้ามขั้นเลเวล I–V</b> (ห่อละช่อง: I หมวก, II เสื้อ, III แขน, IV อาวุธ, V รองเท้า สุ่มชุดและธาตุ) · กล่องสมบัติเงิน / จิตวิญญาณสุ่มทรราช</td></tr>
+        <tr><td><b>ชุดฟ้าเลิศ</b> (40 ชิ้น)</td><td>แพ็กเซียนยุทธ (เวอร์ชันจักรวาล), หีบซ่อนมังกรขั้น 12, ถุงพิศดารรายวัน, ห่อ…จู่สู้เซียน</td></tr>
+        <tr><td>คัมภีร์ / ง้าวฟ้า ฯลฯ (28 ชิ้น)</td><td>กล่องสมบัติฝนกระหน่ำ</td></tr>
+        <tr><td>อาวุธพิเศษ 16 ชิ้น (กระบี่ทลายศิลา, ดาบเลื่อมยุทธ …)</td><td>หีบเซียนอาวุธพิเศษ (6% ต่อชิ้น)</td></tr>
+        <tr><td><b>ชุดช่วยโลก</b> (8 ชิ้น)</td><td>สมบัติวรยุทธ์, บัตรเลือกชุดช่วยโลก</td></tr>
+        <tr><td>ชุดผู้บัญชาการ (16 ชิ้น)</td><td>แพ็กยุทธภัณฑ์หรูหรา, ชุดเลือกวิญญาณของผู้บัญชาการ</td></tr>
+        <tr><td>แสงไท่อี่, พลังฟ้าไท่อี่</td><td>รางวัลหอนกยูงชั้น 18 (1%), กล่องอาวุธหอนกยูง</td></tr>
+        <tr><td>อื่นๆ 88 ชิ้น</td><td>บัตรเลือก / ตั๋วเลือกของแต่ละชุด (ได้จากแพ็กเติมเงิน)</td></tr>
+      </table></div>
+      <p><b>บน server นี้:</b> <span class="todo">ยังหาไม่ได้</span> ไม่มีรางวัลดันเจี้ยน รางวัลล็อกอิน หรือกลุ่มรางวัลหลอมที่ให้อุปกรณ์วิญญาณ ชิ้นที่มีอยู่ตอนนี้ได้มาจากการทดสอบ · <b>แผน:</b> จะใส่เป็นรางวัลของ<b>หอนกยูง</b>เมื่อทำเสร็จ</p>
+      <div class="note">จาก client 1.8: สูตรค่าเติบโต, ระดับสูงสุด 20, +1 ต่อระดับ, กฎธาตุ · server ตั้งเอง (ชั่วคราว): ค่าเติบโต = EXP จากการต่อสู้, เพดานโอกาสพิเศษ 50%</div>
+    </div>
+
+    <div class="prose" id="f-src">
+      <h2>หาไอเทมหลอมได้จากไหน</h2>
+      <div class="note"><b>สิ่งที่ต้องรู้ก่อน:</b> มอนสเตอร์ดรอปได้แค่<b>ขนนก</b> ไม่มีร้าน NPC ขายของหลอม ไอเทมอื่นเกือบทั้งหมดมาจาก<b>กล่องกิจกรรม แพ็กเติมเงิน และรางวัลหอคอย</b>ของ server จริง server นี้จึงใส่ของหลอม<b>ทุกชิ้น</b>เป็นรางวัลของกิจกรรมที่เล่นได้แทน (ตารางถัดไป)</div>
+      <h3>กิจกรรมที่ให้ของหลอม (server นี้)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กิจกรรม</th><th>ได้อะไร</th><th>วิธีเล่น</th></tr>
+        <tr><td><b>ดันเจี้ยน</b></td><td>จบด่านแบบชนะ: สุ่มของหลอม 1 ชิ้น (ดันเจี้ยนทีม 2 ชิ้น) เพิ่มจากรางวัลเดิม ระดับกลุ่มตามเลเวลผู้เล่น</td><td>ปุ่มดันเจี้ยน เลือกด่านตามเลเวล วันละจำนวนครั้งที่ด่านกำหนด</td></tr>
+        <tr><td><b>ศึกตีเมือง</b></td><td>ทุกคนที่มีแต้มผลงาน: กลุ่มกลาง 1 ชิ้น · อันดับ 1–3: กลุ่มสูงเพิ่ม 1 · ยึดหรือรักษาเมืองได้: กลุ่มสูงเพิ่มอีก 1</td><td>อยู่กองทัพ พิมพ์ <code>ไปตีเมือง</code> ที่สมรภูมิไต้เซี่ยน</td></tr>
+        <tr><td><b>บอสกองทัพ</b></td><td>ทุกคนที่ตีบอส: กลุ่มกลาง 1 ชิ้น · 3 อันดับแรกตามความเสียหาย: กลุ่มสูงเพิ่ม 1</td><td>หน้ากองทัพ บอสกองทัพ (วันละ 3 ครั้ง)</td></tr>
+        <tr><td><b>รูเลตต์ / ล็อตโต้</b></td><td>หินอัปเกรด x10, ถุงนำโชคหินวิเศษ (และถุงนำโชคขนนก 1 ในล็อตโต้) บนกระดาน</td><td>ใช้เหรียญรูเลตต์ / เหรียญล็อตโต้ หรือตำลึงทอง</td></tr>
+        <tr><td><b>ล็อกอินรายวัน</b></td><td>ตามตาราง 1.8: ถุงนำโชคขนนก 1–3, ถุงนำโชคหินวิเศษ, ห่อมุกสภาพต้าน ฯลฯ</td><td>เปิดหน้ารางวัลล็อกอิน เกมรับของวันนั้นให้เอง</td></tr>
+      </table></div>
+      <h3>ของในแต่ละกลุ่ม</h3>
+      <p>กลุ่มที่สูงกว่าสุ่มรวมของกลุ่มที่ต่ำกว่าด้วย · ระดับกลุ่มของดันเจี้ยน: เลเวล 1–80 กลุ่มต้น, 81–150 กลุ่มกลาง, 151 ขึ้นไปหรือจุติแล้ว กลุ่มสูง</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กลุ่ม</th><th>ของ (ตัวเลขในวงเล็บ = น้ำหนักโอกาส ยิ่งมากยิ่งออกง่าย)</th></tr>
+        <tr><td><b>ต้น</b></td><td>หินอัปเกรด x10 (30), ถุงนำโชคขนนก 1 (20), ถุงนำโชคหินวิเศษ (15), ยันต์ล้างหลอม (10), ยันต์เทียนก๊วน (10), ม้วนพรมมหัศจรรย์ (8), คำสั่งกำจัดหินหลอม / มุกประดับ (4), มุกทั้ง 7 ชนิด (3), ม้วนวิวัฒนาการอุปกรณ์ม้าทั้ง 5 (3), ขนนกทุกชนิดระดับ 1–3 (1)</td></tr>
+        <tr><td><b>กลาง</b></td><td>หินอัปเกรด x30 (20), ถุงนำโชคขนนก 2 (8) / 3 (4), ม้วนพรมอวยพร (6) / เทพคุ้มครอง (4), ยันต์อวยพร (5), ยันต์ล็อคคุณสมบัติ (4), ยันต์เทียนจี (5) / เทียนซือ (3) / เทียนจีแท้ (2) / เทียนซือแท้ (1), หยกสีรุ้ง (4) / สีดำ (2), หินอวยพรทั้ง 7 (2), มุกบริสุทธิ์ (2), หินบริสุทธิ์ (1), ตราเทียนก๊วนทั้ง 4 (1), ยันต์เทพสวรรค์ I (1), ยันต์เทพอวยพร (1), ขนนกทุกชนิดระดับ 4–6 (1)</td></tr>
+        <tr><td><b>สูง</b></td><td>หินอัปเกรด x60 (15), ถุงนำโชคขนนก 4 (3) / 5 (1), ม้วนพรมโชคลาภ (3), ผลึกอธิษฐาน (2), ยันต์เทพสวรรค์ 0 ชั้น (2), ยอดมุกทั้ง 7 (1), คำอธิษฐานภูต / พรเทพสวรรค์ / พระคุ้มครอง (1), ยันต์เทพสวรรค์ II / 12 ชั้น, ยันต์สวรรค์อวยพร (1), หยกสีแดง / หยกของเทพ (1), ทดสอบขั้นที่กำหนด 8 / 9 / 10 (1), ตำรา / กระจกออกแบบแฟชั่น (1), ขนนกทุกชนิดระดับ 7 ขึ้นไป (1)</td></tr>
+      </table></div>
+      <h3>ทางที่ใช้ได้บน server นี้ตอนนี้</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ไอเทม</th><th>หาได้จาก</th><th>วิธีหา</th></tr>
+        <tr><td><img class="ii" src="img/i8102.png" alt="">ถุงนำโชคขนนก 1 → ขนนกระดับ 1 สุ่มธาตุ (ดิน/ลม 30%, น้ำ/ไฟ 20%)</td><td>ร้านค้า ราคา <b>9,000 เงิน</b></td><td>เปิดร้านค้า (ปุ่มบนจอ) แท็บแรก หมวดที่ใช้เงินเกม ซื้อแล้วกดใช้ถุง</td></tr>
+        <tr><td><img class="ii" src="img/i8559.png" alt="">ถุงนำโชคหินวิเศษ → หินวิเศษ 1 ก้อนสุ่มชนิด (ป้องกัน/กาย 27%, พลังงาน 26%, ว่องไว 10%, ปัญญา/โจมตี 5%)</td><td>ร้านค้า ราคา <b>19,000 เงิน</b></td><td>หมวดเดียวกับถุงขนนก</td></tr>
+        <tr><td><img class="ii" src="img/i8679.png" alt="">ยันต์เทียนจี (+10%)</td><td>ร้านค้า ราคา <b>50,000 เงิน</b></td><td>หมวดเดียวกับถุงขนนก</td></tr>
+        <tr><td><img class="ii" src="img/i8188.png" alt="">ถุงเสริมยุทธภัณฑ์ → สุ่ม หินวิเศษ (15%), ยันต์เทียนจี (8%), ขนนก 3 (2%) ฯลฯ</td><td>ร้านค้า <b>29 ตำลึงทอง</b></td><td>หมวดตำลึงทอง · ตอนนี้ยังไม่มีทางหาตำลึงทองในเกม</td></tr>
+        <tr><td>ขนนกระดับ 2–5</td><td>รวมขนนกในแท็บหลอม</td><td>ขนนกระดับ 1 ×3 → ระดับ 2 และไล่ขึ้นไป</td></tr>
+        <tr><td>ขนนกจากมอนสเตอร์ (ดรอปของ server นี้)</td><td>ระดับ 1: โจรเหมือง Lv31 (ดิน), โจรสลัดเผิงไหล Lv29 (น้ำ), โจรภูเขาหญิง Lv28 (ไฟ), โจรขุดสุสาน Lv21 (ลม)<br>ระดับ 3: หน่วยทวนทิ่ม / ดาบหั่น / โล่ยักษ์ / ขวานสับ Lv115 (เมืองเล็กเจียงหลิง, ไฉซาง)<br>ระดับ 4: กล่องแพร / กองดาบสะบั้น / กองง้าวขวาง / กองง้าวคู่ Lv130 (เมืองเล็กอู่ชัง, หยูซวี)<br>ระดับ 5: เฉาซิ่ง, ซ่งเซี่ยน, เว่ยซวี่, จังป้า Lv176–179 (สมรภูมิปราบตั๋งโต๊ะ)<br>ขนนกชื่อพิเศษ (ขนเทพปฐพี, เกล็ดมังกรฟ้า, ขนนกสีรุ้ง ฯลฯ): ทหารในสมรภูมิเขาต้าซิง, จวี้ลู่, ปราบตั๋งโต๊ะ</td><td>ตีมอนสเตอร์ตัวนั้น ส่วนใหญ่เป็นของดรอปหายาก · ดูรายชื่อครบในแท็บ <b>ไอเทม: ดรอปจากไหน</b></td></tr>
+      </table></div>
+      <h3>ที่มาใน server จริง (ข้อมูล 1.8, กล่องพวกนี้ไม่มีบน server นี้)</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ไอเทม</th><th>มาจาก (ใน server จริง)</th></tr>
+        <tr><td><img class="ii" src="img/i1613.png" alt="">หินอัปเกรด, <img class="ii" src="img/i2524.png" alt="">ยันต์ล้างหลอม, <img class="ii" src="img/i2529.png" alt="">ยันต์อวยพร, ม้วนพรมอวยพร / เทพคุ้มครอง</td><td>ห่ออวยพรเพิ่มขั้นยุทธภัณฑ์ (หินอัปเกรด ×500, ยันต์ล้างหลอม ×10), ห่อเทพเพิ่มขั้นยุทธภัณฑ์ (×3000, ×50), กล่องโชคลาภ, ห่อของขวัญหวนคืน, ห่อเติบโตล้ำค่า</td></tr>
+        <tr><td><img class="ii" src="img/i1892.png" alt="">ม้วนพรมมหัศจรรย์, <img class="ii" src="img/i1894.png" alt="">ม้วนพรมโชคลาภ</td><td>ถุงนำโชคม้วนพรมอัปเกรด (กิจกรรมคริสต์มาส), ถุงนำโชคราชา, ห่อเติบโตพื้นฐาน LV.180</td></tr>
+        <tr><td><img class="ii" src="img/i2523.png" alt="">ยันต์ล็อคคุณสมบัติล้างหลอม</td><td>แพ็กเสริมความแข็งแกร่งสุดคุ้ม (×10), กล่องของขวัญเกียรติยศ</td></tr>
+        <tr><td>หินอวยพร, มุกบริสุทธิ์ … พระคุ้มครอง, ยันต์เทพสวรรค์, ยันต์เทียนซือ</td><td>แพ็กของขวัญพิเศษระดับ 110–180 (ต่อกันเป็นทอด), รางวัลผ่านด่านหอนกยูง, ถุงนำโชคพัฒนายุทธภัณฑ์, แพ็กเติมเงิน VIP</td></tr>
+        <tr><td><img class="ii" src="img/i3966.png" alt="">มุกทุกชนิด</td><td>ห่อมุกสภาพต้าน (จากห่อมุกอวยพร และแพ็กของขวัญพิเศษระดับ 130–150)</td></tr>
+        <tr><td><img class="ii" src="img/i4342.png" alt="">ตราเทียนก๊วน, <img class="ii" src="img/i2500.png" alt="">ยันต์เทียนก๊วน, หยก</td><td>ถุงนำโชคตราเทียนก๊วน (กิจกรรมบ๊ะจ่าง), แพ็กเสริมพลังเทพ, แพ็กของขวัญประตูสวรรค์, แพ็กทรายทอง</td></tr>
+        <tr><td><img class="ii" src="img/i8699.png" alt="">คำสั่งกำจัดหินหลอม / มุกประดับ</td><td>หีบสมบัติทอง (จากหีบสมบัติเงิน), โคมเหลือง (จากโคมแดง), แพ็คตราอัญเชิญรายเดือน</td></tr>
+        <tr><td><img class="ii" src="img/i6021.png" alt="">ม้วนวิวัฒนาการอุปกรณ์ม้า</td><td>ถุงของขวัญอุปกรณ์ม้า (รางวัลหอนกยูงชั้น 22), กล่องของขวัญอุปกรณ์ม้าขี่วิวัฒนาการ, ห่อของขวัญ 490 / 990 / 1,690 ตำลึง</td></tr>
+        <tr><td><img class="ii" src="img/i2284.png" alt="">ตำราออกแบบแฟชั่น, <img class="ii" src="img/i4184.png" alt="">กระจกออกแบบแฟชั่น</td><td>กล่องกิจกรรมเทศกาล (ปีหนู ฉลองฤดูร้อน บ๊ะจ่าง ครบรอบ 2–3 ปี)</td></tr>
+      </table></div>
+      <p>บน server นี้ ของทุกชิ้นในตารางนี้อยู่ในกลุ่มรางวัลของกิจกรรมด้านบนแล้ว</p>
+    </div>
+
+    <div class="prose">
+      <div class="note"><b>ที่มาของข้อมูล:</b> ไฟล์ 1.8 <code>Item_C</code>, <code>EquipmentReinforced*_C</code>, <code>EquipmentAffix_C</code>, <code>Strengthening_C</code>, <code>Evolution_C</code>, <code>GS_C</code> (ร้านค้า), <code>BlissBag_C</code> (กล่องสุ่ม), <code>DungeonCombo_C</code> และโค้ด client (Origin <code>UICompound.lua</code>, <code>Compound.lua</code>, <code>Item.lua</code>)<br>
+      <b>ตั้งเองชั่วคราว เพราะข้อมูล 1.8 ไม่มี:</b> โอกาสสำเร็จของหินวิเศษและเทียนก๊วน (เริ่ม 100% ลด 6% ต่อระดับ ต่ำสุด 10%), รวมขนนกสำเร็จ 100%, วิวัฒนาการสำเร็จ 100%, กลุ่มรางวัลของหลอมและน้ำหนักโอกาสทั้งหมด, % กันของมุก (50% / 80%), ยันต์ล็อคสุ่มได้ค่าชนิดเดิม</div>
+    </div>
+  </section>
+
+  <section class="page" id="tower">
+    <div class="prose">
+      <h2>หอนกยูง (กิจกรรม “ช่วยเหลือ 2 เฉียว”)</h2>
+      <div class="note"><b>สถานะบน server นี้:</b> <span class="todo">ยังไม่ทำ</span> แผนที่ทั้งหมดมีอยู่ใน client แล้ว แต่ server ยังไม่ได้ทำส่วนเปิด/ปิดกิจกรรม การนับชั้น และการแจกรางวัล หน้านี้อธิบายระบบตามข้อมูล 1.8 เพื่อใช้ตอนทำ</div>
+      <p>หอนกยูงเป็นกิจกรรมแบบมีช่วงเวลา ผู้เล่นไต่หอทีละชั้น แต่ละชั้นต้องชนะศัตรูประจำชั้น (ส่วนใหญ่เป็นขุนพลดังในสามก๊ก) ยิ่งผ่านชั้นสูง รางวัลยิ่งดี ชั้นบนสุดคือ <b>ชั้น 33</b></p>
+      <div class="sprites">
+        <figure><img src="img/p1168.png" alt=""><figcaption>ต้าเฉียว</figcaption></figure>
+        <figure><img src="img/p1169.png" alt=""><figcaption>เสี่ยวเฉียว</figcaption></figure>
+        <figure><img src="img/p1086.png" alt=""><figcaption>จางม่านเฉิง<br>(ทางเดินทดสอบ)</figcaption></figure>
+        <figure><img src="img/p1116.png" alt=""><figcaption>เทพดาวใต้เงา</figcaption></figure>
+      </div>
+
+      <h3>กติกา (ข้อความในเกม 1.8)</h3>
+      <ol>
+        <li>ลงทะเบียนเข้าร่วมได้อิสระ ไปที่หอทดสอบเพื่อเริ่มภารกิจและไต่ด่าน</li>
+        <li>EXP จากการต่อสู้ในหอได้ซ้ำได้ แต่<b>ไอเทมรางวัลได้คนละครั้งเดียว</b></li>
+        <li>ไม่ต้องผ่านครบทุกชั้นก็ได้รางวัล ผ่านมากขึ้นได้ของดีขึ้น</li>
+        <li>ชนะ<b>สัตว์เทพทั้ง 4</b> แล้วจะเปิดการวาร์ป คุยกับ<b>เทพดาวใต้</b>หน้าประตู กลับขึ้นชั้นที่เคยไปถึงได้ทันที</li>
+        <li>หมดเวลากิจกรรมแล้วเริ่มด่านใหม่ไม่ได้ (ถ้ากำลังสู้อยู่ สู้จนจบด่านนั้น)</li>
+        <li>จบกิจกรรมแล้ว รางวัลทุกชั้นที่ผ่านจะส่งเข้า<b>กล่องจดหมาย</b>ครั้งเดียว และรอบหน้าผลงานจะรีเซ็ตใหม่</li>
+        <li>ผ่านด่านหลังหมดเวลากิจกรรม ไม่ได้รางวัล</li>
+      </ol>
+
+      <h3>เส้นทางและชั้น</h3>
+      <p>ทางเข้าคือแผนที่ <b>หอนกยูง</b> (มี NPC หมอ ประตูออกไปลานกว้างจัวจวิ้น) แล้วเดินขึ้นไปทีละแผนที่ หมายเลขชั้นด้านล่างนับตามลำดับแผนที่ที่ต่อกัน (ข้อมูล 1.8 ไม่ได้เขียนเลขชั้นไว้ในแผนที่ ผมนับจากเส้นทาง และเทียบกับกล่องรางวัล: กล่องชั้น 18 มีเกล็ดเทพมังกรเขียว ตรงกับแผนที่ที่มีมังกรเขียว)</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ชั้น</th><th>แผนที่</th><th>ศัตรูประจำชั้น (ตัวอย่าง)</th><th>เลเวล</th></tr>
+        <tr><td>1</td><td>ทางเดินทดสอบ</td><td>อู๋ป้า, โจวเฉา, หนิวเจี่ยว, ไป๋เชี่ย</td><td>~76–81</td></tr>
+        <tr><td>2</td><td>ตำหนักหอทดสอบ</td><td>หลี่ซวี่, เซี่ยโหวหลัน, ไช่เหวินจี</td><td>~74–78</td></tr>
+        <tr><td>3–5</td><td>บันไดหอทดสอบ</td><td>อ้วนซั่ง, เว่ยซวี่, จางซวิน, อ้วนเสี้ยว, ท่าตุ้น</td><td>78–105</td></tr>
+        <tr><td>6–9</td><td>บันไดหอทดสอบ</td><td>หม่าซู่, โจฮิว, หลี่หยู, หัวสง, หม่าเถิง, ซุนกวน</td><td>98–130</td></tr>
+        <tr><td>10–12</td><td>บันไดหอทดสอบ</td><td>ม้าเฉียว, กวนอู, ฉางเอ๋อ, โจวกง, เป่ยวง, หนานวง, เทพมารดร</td><td>134–200</td></tr>
+        <tr><td>13</td><td>ยอดหอทดสอบ</td><td>ขงเบ้ง, เทพดาวเหนือเงา, เทพดาวใต้เงา (มีต้าเฉียว / เสี่ยวเฉียว)</td><td>191–200</td></tr>
+        <tr><td>14–17</td><td>บันไดหอทดสอบ</td><td>ซาหมอเคอ, ซุนเซ็ก, จิวยี่, โจโฉ, เทพไท่ไป๋</td><td>147–200</td></tr>
+        <tr><td><b>18</b></td><td>หอบูชาหอทดสอบ</td><td><img class="ii" src="img/p1320.png" alt=""><b>มังกรเขียว</b> + เจ้าชายมังกร, เล็บมังกรซ้าย/ขวา</td><td>190–200</td></tr>
+        <tr><td>–</td><td>ยอดเขาทดสอบ</td><td>ทางแยก ไม่มีการต่อสู้</td><td></td></tr>
+        <tr><td>19–22</td><td>บันไดหอทดสอบ</td><td>ลกซุน, บังทอง, สุมาอี้, ขงเบ้ง, ทหารเทพ / ขุนพลเทพ 5 ทัพ</td><td>193–200</td></tr>
+        <tr><td><b>23</b></td><td>สนามรบทดสอบ</td><td><img class="ii" src="img/p1509.png" alt=""><b>เสือขาว</b></td><td>200</td></tr>
+        <tr><td>24–27</td><td>บันไดหอทดสอบ</td><td>ภูตอสูร, ผีดิบเขียว, ยักษ์นภาเคลื่อน, ผีดิบโลหิต</td><td>200</td></tr>
+        <tr><td><b>28</b></td><td>นรกทดสอบ</td><td><img class="ii" src="img/p1323.png" alt=""><b>เต่าดำ</b> + กรงเล็บซ้าย/ขวา, ผู้อาวุโสเต่างู</td><td>200</td></tr>
+        <tr><td>29–32</td><td>บันไดหอทดสอบ</td><td>หมาป่าดิน, มนุษย์หมี, หงส์แดง, ราชามารหู่เวย, ปีศาจม้าป๋อ</td><td>200</td></tr>
+        <tr><td><b>33</b></td><td>บึงมรกตทดสอบ</td><td><img class="ii" src="img/p1939.png" alt=""><b>เทพหงส์แดง</b> + หินหงส์แดงซ้าย/ขวา, ซูซาคุ</td><td>200</td></tr>
+      </table></div>
+
+      <h3>สัตว์เทพทั้ง 4</h3>
+      <div class="sprites">
+        <figure><img src="img/p1320.png" alt=""><figcaption>มังกรเขียว · ชั้น 18</figcaption></figure>
+        <figure><img src="img/p1509.png" alt=""><figcaption>เสือขาว · ชั้น 23</figcaption></figure>
+        <figure><img src="img/p1323.png" alt=""><figcaption>เต่าดำ · ชั้น 28</figcaption></figure>
+        <figure><img src="img/p1939.png" alt=""><figcaption>เทพหงส์แดง · ชั้น 33</figcaption></figure>
+      </div>
+      <p>ชนะแบบ<b>สู้เดี่ยว</b> นับเป็นความสำเร็จ “ต่อสู้เดี่ยวและชนะ [มังกรเขียว / เสือขาว / เต่าดำ / หงส์แดง] ที่หอนกยูง” ด้วย</p>
+
+      <h3>รางวัลผ่านด่าน</h3>
+      <p>ข้อมูล 1.8 มีกล่อง <b>รางวัลผ่านด่านหอนกยูงชั้นที่ 18–33</b> ชั้นละกล่อง เปิดแล้วสุ่มได้ 1 อย่างตาม % (ชั้น 1–17 ไม่มีกล่องในข้อมูล) ส่งเข้ากล่องจดหมายตอนจบกิจกรรม</p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ชั้น</th><th>ในกล่อง</th></tr>
+        <tr><td><img class="ii" src="img/i8294.png" alt="">18</td><td>คำอวยพรเสี่ยวเฉียว x2 (66%), เกล็ดเทพมังกรเขียว (8%), อาวุธพิเศษ 4 แบบ (6% ต่อแบบ), แสงไท่อี่ / พลังฟ้าไท่อี่ (1%)</td></tr>
+        <tr><td><img class="ii" src="img/i8290.png" alt="">19</td><td>ขนนกระดับ 3 สุ่มธาตุ (88%), กล่องตราอัญเชิญ (12%)</td></tr>
+        <tr><td><img class="ii" src="img/i8291.png" alt="">20</td><td>ยาหยั่งรู้พาหนะ x10 สุ่มชนิด</td></tr>
+        <tr><td><img class="ii" src="img/i8292.png" alt="">21</td><td>ไฟชีวิตระดับสูง (แต้มชะตา แผนภูมิเจ็ดดาว)</td></tr>
+        <tr><td><img class="ii" src="img/i8293.png" alt=""><b>22</b></td><td><b>ถุงของขวัญอุปกรณ์ม้า</b> 1 ใน 5 (20% ต่อแบบ): อานม้าโจมตี, แส้ม้าความรู้, โกลนม้าป้องกัน, เกือกม้าสุขภาพ, บังเหียนพลังงาน → ได้อุปกรณ์ม้าชุดวิวัฒนาการขั้น 0</td></tr>
+        <tr><td><img class="ii" src="img/i8294.png" alt="">23</td><td>ยันต์เทพสวรรค์ I (60%), ยันต์สวรรค์อวยพร (34%), ยันต์เทพอวยพร (5%), คำอธิษฐานภูต (1%)</td></tr>
+        <tr><td><img class="ii" src="img/i8290.png" alt="">24</td><td>ยันต์โลกต่างมิติ (60%), ยันต์เทียนจี (20%), ยันต์เทียนซือ (20%)</td></tr>
+        <tr><td><img class="ii" src="img/i8291.png" alt="">25</td><td>ชิ้นส่วนขุนพล x500 (45%), ชิ้นส่วนยุทธภัณฑ์ x500 (45%), คำสั่งรีเฟรชทองคำ (10%)</td></tr>
+        <tr><td><img class="ii" src="img/i8292.png" alt="">26</td><td>ขวด EXP x5 (150,000–300,000)</td></tr>
+        <tr><td><img class="ii" src="img/i8293.png" alt="">27</td><td>ขนนกระดับ 4 สุ่มธาตุ</td></tr>
+        <tr><td><img class="ii" src="img/i8294.png" alt="">28</td><td>หยกสีดำ (30%) / สีแดง (15%) / หยกของเทพ (5%), ม้วนลับ / หยกวิเศษ / ม้วนเทพ อวยพรวิวัฒนาการ (30 / 15 / 5%)</td></tr>
+        <tr><td><img class="ii" src="img/i8290.png" alt="">29</td><td>ยาหยั่งรู้พาหนะ x30 สุ่มชนิด</td></tr>
+        <tr><td><img class="ii" src="img/i8291.png" alt="">30</td><td>ชิ้นส่วนยุทธภัณฑ์ x10 (75%) / x20 (20%), คำสั่งรีเฟรชทองคำ x3 (5%)</td></tr>
+        <tr><td><img class="ii" src="img/i8292.png" alt="">31</td><td>ขนนกระดับ 5 สุ่มธาตุ</td></tr>
+        <tr><td><img class="ii" src="img/i8293.png" alt="">32</td><td>ถุงตรา x5 (หินผา / เทพวารี / หงส์ / มังกรเขียว 20% ต่อแบบ), ยาเลื่อนขั้นพาหนะ x10 (10%), บัตรเลือกตราอัญเชิญ x5 (5%), ยาเสริมฤทธิ์ (5%)</td></tr>
+        <tr><td><img class="ii" src="img/i8294.png" alt="">33</td><td>ชิ้นส่วนอาวุธพิเศษ x600 + คำอวยพรต้าเฉียว (ได้ทั้งคู่)</td></tr>
+      </table></div>
+      <p><b>ตัวอย่าง:</b> ไต่ได้ถึงชั้น 23 แล้วหมดเวลา → ตอนจบกิจกรรมได้กล่องชั้น 18, 19, 20, 21, 22, 23 ทางกล่องจดหมาย กล่องชั้น 22 เปิดแล้วอาจได้ “ถุงของขวัญอานม้าโจมตี” → เปิดได้อานม้าโจมตีเบา → วิวัฒนาการต่อได้ถึงขั้น 10</p>
+
+      <h3>ที่ยังไม่รู้ (ต้องดูตอนทำ)</h3>
+      <ul>
+        <li>เวลาเปิดกิจกรรม และวิธีเข้าแผนที่หอนกยูง (ไม่มีประตูจากแผนที่ปกติเข้าไป น่าจะเป็น NPC หรือปุ่มกิจกรรมพาไป)</li>
+        <li>ชั้น 1–17 ได้รางวัลอะไร (ข้อความกติกาบอกว่าได้ทุก 3 ชั้น แต่ข้อมูลมีกล่องแค่ชั้น 18–33)</li>
+        <li>client ส่งข้อมูลอะไรมาตอนลงทะเบียนและตอนผ่านชั้น</li>
+      </ul>
+      <div class="note"><b>ที่มาของข้อมูล:</b> 1.8 <code>TextData_C</code> (กติกา, ชื่อแผนที่, ความสำเร็จ), <code>SceneSet_C</code> และ <code>Eve.emg</code> (แผนที่ ทางเชื่อม NPC และการต่อสู้), <code>Item_C</code> + <code>BlissBag_C</code> (กล่องรางวัล) · การนับเลขชั้นผมอนุมานเองจากลำดับแผนที่</div>
+    </div>
+  </section>
+
+  <section class="page" id="systems">
+    <div class="prose">
+      <h2>ระบบใหม่บน server นี้ (อัปเดต 25 พ.ย. 2026)</h2>
+      <p>หน้านี้รวมระบบที่เพิ่มเข้ามา เขียนให้อ่านง่าย ทำตามได้ทีละขั้น ตัวเลขที่มีป้าย <span class="tag ok">1.8</span> มาจากข้อมูลเกมจริงของ 1.8 ส่วนป้าย <span class="tag no">ชั่วคราว</span> เป็นค่าที่ server ตั้งเอง เพราะเกม 1.8 ไม่ได้บอกไว้ อาจปรับภายหลัง</p>
+      <ul>
+        <li><a href="#sys-cmd">คำสั่งแชททั้งหมด</a></li>
+        <li><a href="#sys-city">สงครามเมือง 5 เมือง</a></li>
+        <li><a href="#sys-boss">บอสกองทัพ + World BOSS</a></li>
+        <li><a href="#sys-pass">ซีซั่นพาส (ภารกิจรายวัน)</a></li>
+        <li><a href="#sys-rank">ยศ (เกียรติการรบ)</a></li>
+        <li><a href="#sys-fashion">แฟชั่น: อัลบั้ม / วิวัฒนาการ / หาได้จากไหน</a></li>
+        <li><a href="#sys-pill">ยาเพิ่ม HP / SP ถาวร</a></li>
+        <li><a href="#sys-ingot">ตำลึงทอง</a></li>
+        <li><a href="#sys-merchant">พ่อค้าพาหนะ (ซื้อยาพาหนะ / สกิน)</a></li>
+      </ul>
+    </div>
+
+    <div class="prose" id="sys-cmd">
+      <h2>คำสั่งแชท (พิมพ์ในช่องแชททั่วไป)</h2>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>พิมพ์</th><th>ทำอะไร</th></tr>
+        <tr><td><code>ไปตีเมือง 2</code> หรือ <code>ไปตีเมือง เจินติ้ง</code></td><td>วาร์ปไปสมรภูมิของเมืองนั้น (ฝั่งบุก) พิมพ์ <code>ไปตีเมือง</code> เฉยๆ = เมืองที่กำลังรบ/ครองอยู่ หรือขึ้นรายชื่อเมือง</td></tr>
+        <tr><td><code>ตีประตูไม้</code></td><td>บุกประตูไม้ทันที ไม่ต้องเดินไปแตะ (ต้องอยู่ในสมรภูมิ)</td></tr>
+        <tr><td><code>ตีประตูเมือง</code></td><td>บุกประตูเมืองทันที (ต้องทำลายประตูไม้ก่อน)</td></tr>
+        <tr><td><code>ป้องกันเมือง</code></td><td>เริ่มศึกป้องกัน (ต้องยืนในสมรภูมิของเมืองที่กองทัพครอง)</td></tr>
+        <tr><td><code>สร้างเมือง</code></td><td>เปิดหน้าต่างสร้างอาคารของเมืองที่ยืนอยู่ (ในไต้เซี่ยนกดคุย NPC เซ่าฝู่เจียนได้ด้วย)</td></tr>
+        <tr><td><code>ยศ</code> หรือ <code>เกียรติ</code></td><td>ดูยศ เกียรติการรบ แต้มที่ต้องใช้ขั้นถัดไป และโบนัส</td></tr>
+      </table></div>
+      <p>ทุกคำสั่งเกี่ยวกับศึก ถ้าอยู่ในทีม <b>ต้องให้หัวหน้าทีมพิมพ์</b></p>
+    </div>
+
+    <div class="prose" id="sys-city">
+      <h2>สงครามเมือง (ศึกชิงเมือง) 5 เมือง</h2>
+      <h3>เมืองทั้งหมด</h3>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>เลข</th><th>เมือง</th><th>สมรภูมิ</th></tr>
+        <tr><td>1</td><td>ไต้เซี่ยน</td><td>สมรภูมิไต้เซี่ยน</td></tr>
+        <tr><td>2</td><td>เจินติ้ง</td><td>สมรภูมิเจินติ้ง</td></tr>
+        <tr><td>3</td><td>หลินจือ</td><td>สมรภูมิหลินจือ</td></tr>
+        <tr><td>4</td><td>หลางหยา</td><td>สมรภูมิหลางหยา</td></tr>
+        <tr><td>5</td><td>ต้าม่อ</td><td>สมรภูมิต้าม่อ</td></tr>
+      </table></div>
+      <p>แผนที่สมรภูมิ จุดเกิด และจุดวาร์ป <span class="tag ok">1.8</span></p>
+
+      <h3>ต้องมีอะไรก่อน</h3>
+      <ul>
+        <li>ต้องอยู่ใน<b>กองทัพ</b></li>
+        <li>เล่นคนเดียวหรือ 2 คนก็ได้ (คนในกองทัพเดียวกันที่อยู่ในสมรภูมิจะสู้ด้วยกันอัตโนมัติ)</li>
+        <li><b>หน่วยรบของกองทัพช่วยสู้:</b> ทหารที่มอบหมายไว้ (หน้าคำสั่งกองทัพ) ออกรบด้วย ตัวที่แรงที่สุดก่อน (คนเดียวได้ 8 ช่อง 2 คนได้ 6 ช่อง) <b>ตัวที่ตายในศึกจะหายไปจากกองทัพ</b> <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+
+      <h3>วิธีตีเมือง ทีละขั้น</h3>
+      <ol>
+        <li>พิมพ์ <code>ไปตีเมือง 2</code> (เปลี่ยนเลขตามเมือง) จะไปโผล่ฝั่งบุก</li>
+        <li>ตี<b>ประตูไม้</b>: เดินไปแตะประตูไม้ หรือพิมพ์ <code>ตีประตูไม้</code> ศึกเริ่มนับเวลา <b>10 นาที</b> <span class="tag no">ชั่วคราว</span></li>
+        <li>ประตูไม้แตกแล้ว <b>เดินผ่านช่องประตูไม้เข้าไปเอง</b></li>
+        <li>(ไม่บังคับ) ตี<b>ทหารป้อม 5 ตัว</b> (หอธนู หอโจมตี รถยิงหิน ฯลฯ) ทุกตัวที่ยังยืนอยู่ จะมาช่วยประตูตอนเราตีประตู ตีทิ้งก่อนจะตีประตูง่ายขึ้น</li>
+        <li>ตี<b>ประตูเมือง</b>: แตะประตู หรือพิมพ์ <code>ตีประตูเมือง</code> ชนะ = <b>ยึดเมืองได้</b></li>
+        <li><b>รักษาเมืองไว้จนหมดเวลา</b> ระหว่างนี้ NPC จะบุกกลับมาเป็นระลอก (ทุก 2 นาที) ต้องชนะให้ได้</li>
+        <li>หมดเวลา ถ้ายังครองอยู่ กองทัพได้เมืองนั้น แล้วระบบพากลับเข้าเมืองให้</li>
+      </ol>
+      <h3>ศัตรูแรงแค่ไหน</h3>
+      <ul>
+        <li><b>จำนวนศัตรู = จำนวนตัวฝั่งเรา</b> (ตัวละคร + ขุนพล + ทหารกองทัพ + รถศึกที่ปกป้องอยู่)</li>
+        <li><b>ศัตรูแต่ละตัวแรงเท่าค่าเฉลี่ยฝั่งเรา</b> (HP โจมตี ปัญญา ป้องกัน ว่องไว) ไม่ใช่เท่าตัวเก่งสุด ถ้าขุนพลอ่อน ค่าเฉลี่ยจะต่ำลง แต่ขุนพลอ่อนก็จะโดนรุมตาย</li>
+        <li>ตอน NPC บุกกลับ <b>แรงขึ้นระลอกละ 10%</b></li>
+        <li><b>แม่ทัพ NPC</b> นำทัพมาเองในศึกประตูเมือง และตั้งแต่ระลอกที่ 3 ของการบุกกลับ: HP 3 เท่า ค่าอื่น 1.2 เท่า
+          (ไต้เซี่ยน ลิโป้ / เจินติ้ง จูล่ง / หลินจือ กวนอู / หลางหยา ขงเบ้ง / ต้าม่อ โจโฉ)</li>
+        <li>ทหารสุ่มเปลี่ยนทุกศึก ไม่ใช่ชุดเดิม</li>
+        <li>ไม่เตรียมตัว (ขุนพลอ่อน ไม่มีทหาร ไม่มียา) แพ้ได้จริง <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+      <div class="note">ประตูมี HP เหลือ 1/4 ของในข้อมูลเกม เพราะเล่นกันแค่ 1–2 คน <span class="tag no">ชั่วคราว</span></div>
+
+      <h3>หน้า กองทัพ → เตรียมกองทัพ → กองกำลัง (คำสั่งกองทัพ)</h3>
+      <ul>
+        <li>แม่ทัพ / รองแม่ทัพ <b>มอบหมายทหาร 1 ชนิด</b>ให้สมาชิกแต่ละคน จากช่อง "คำสั่งกองทัพ" (ทหารเดินเท้า, ทหารศาสตรา, ทหารเกราะเหล็ก, ทหารเกราะแกร่ง, ขุนน้อยไว, ขุนน้อยศาสตร, ขุนน้อยเหล็ก, ขุนน้อยแกร่ง) เลือก "-" = ยกเลิก</li>
+        <li><b>ทหารของกองทัพจะออกรบในศึกชิงเมือง เฉพาะชนิดที่มีคนในศึกได้รับมอบหมาย</b> (แม่ทัพมอบหมายให้ตัวเองได้) รถศึกไม่ออกรบ ใช้จัดวางป้องกันเมือง (ดูด้านล่าง) <span class="tag no">ชั่วคราว</span></li>
+        <li>ใช้ทหารที่กองทัพผลิตไว้ (หน้า สร้าง) ตัวที่ตายในศึกหายจากกองทัพ</li>
+      </ul>
+
+      <h3>หน้า กองทัพ → เตรียมกองทัพ → รถศึก</h3>
+      <ul>
+        <li>ตัวเลขข้างไอคอน = จำนวนรถศึกที่กองทัพมี (ผลิตจากหน้า <b>สร้าง</b> ด้วยทรัพยากรกองทัพ)</li>
+        <li><b>กดปุ่มถุงข้างตัวเลข</b> = นำรถศึกออกมาเป็นไอเทมในกระเป๋า (ถ้ามีมากกว่า 1 จะให้ใส่จำนวน) เฉพาะแม่ทัพ / รองแม่ทัพ</li>
+        <li><b>เก็บยุทโธปกรณ์</b> = เลือกไอเทมรถศึกในกระเป๋าด้านขวา แล้วกดปุ่มนี้ เพื่อคืนเข้ากองทัพ</li>
+        <li>ไอเทมรถศึกแลกเปลี่ยนได้เฉพาะคนในกองทัพเดียวกัน</li>
+        <li><b>จัดวาง:</b> ยืนในสมรภูมิของเมืองที่กองทัพครอง กดไอเทมรถศึกในกระเป๋า → <b>จัดวาง</b> รถศึกจะตั้ง<b>ตรงจุดที่ยืนอยู่</b> (สูงสุด 5 คันต่อเมือง) กดจัดวางที่อื่น = รถศึกกลับเข้ากองทัพ <span class="tag no">ชั่วคราว</span></li>
+        <li>รถศึกแต่ละคันเป็น<b>จุดป้องกันอิสระ</b>: ทีม NPC แยกกันไปบุกคนละคัน (คันที่โดนบุกน้อยสุดก่อน) รถศึกพังหมดแล้ว NPC ถึงจะไปตีทหารป้อม → ประตูไม้ → ประตูเมือง</li>
+        <li>แตะทีม NPC ที่บุกรถศึกคันไหน = สู้ปกป้องคันนั้น (ในศึกมีแค่คันนั้นคันเดียว) <b>เราเข้าไปช่วยปกป้องมัน</b> ถ้ามันตายหรือเราแพ้ = รถศึกพังหายถาวร ถ้าชนะและมันรอด = ยังตั้งอยู่</li>
+        <li>ไม่มีใครมาป้องกันตอน NPC บุก: NPC ทำลายรถศึก 1 คันแทน เมืองไม่ลดระดับ ไม่นับพลาด</li>
+        <li><b>รถศึกไม่ออกรบช่วยในศึกอื่น</b> ใช้วางป้องกันอย่างเดียว พิมพ์ <code>รถศึกเมือง</code> ดูว่าวางอะไรไว้ เมืองถูกยึด = รถศึกที่วางไว้หายหมด</li>
+      </ul>
+
+      <h3>ครองเมืองแล้วได้อะไร</h3>
+      <ul>
+        <li><b>กองทัพครองได้หลายเมือง</b> (สูงสุด 5) ยึดเมืองใหม่ เมืองเดิมไม่หาย <span class="tag ok">1.8</span></li>
+        <li>ชื่อกองทัพขึ้นบนเมือง แม่ทัพและรองแม่ทัพได้ผ้าคลุม</li>
+        <li><b>เสบียงรายวัน:</b> เงิน อาหาร แร่ ไม้ ผ้า อย่างละ 3,000 <b>ต่อเมือง</b> (ได้เมื่อคนในกองทัพล็อกอิน) <span class="tag no">ชั่วคราว</span></li>
+        <li><b>เก็บทรัพยากร x2</b> ในเมืองหรือสมรภูมิของเมืองที่ครอง <span class="tag no">ชั่วคราว</span></li>
+        <li><b>ระดับเมือง:</b> ยึดได้เริ่มระดับ 1 ป้องกันสำเร็จครบเวลา +1 ระดับ (สูงสุด 3) เสียเมือง = กลับระดับ 1 และอาคารหายหมด <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+
+      <h3>อาคารในเมือง (พิมพ์ <code>สร้างเมือง</code>)</h3>
+      <ul>
+        <li>สร้างได้เฉพาะ<b>แม่ทัพ</b> สร้างได้ (ระดับเมือง + 2) อาคาร</li>
+        <li>อัประดับ n+1 ใช้ทรัพยากร 1,000,000 × (n+1) ของชนิดนั้น (หอช่างฝีมือใช้ครบทั้ง 5 ชนิด) <span class="tag ok">1.8</span></li>
+        <li>อาคาร 1–5 (ร้านค้า ยุ้งฉาง เหมือง โรงไม้ โรงผ้า) เพิ่มทรัพยากรตอน<b>บริจาค</b>: ระดับ 1/2/3 = +20% / +50% / +100% และถ้าหลายเมืองมีอาคารชนิดเดียวกันระดับ 3: 2 เมือง +50%, 3 เมือง +100%, 4 เมือง +150%, 5 เมือง +200% <span class="tag ok">1.8</span></li>
+        <li>อาคาร 6 (หอช่างฝีมือ) ทำให้โรงงานกองทัพผลิตเร็วขึ้น 20/50/100% <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+
+      <h3>ศึกป้องกันเมือง</h3>
+      <ol>
+        <li>ไปสมรภูมิของเมืองที่ครอง แล้วพิมพ์ <code>ป้องกันเมือง</code></li>
+        <li>NPC บุกทันที แล้วบุกต่อทุก 2 นาที แต่ละระลอกจะโจมตีด่านนอกสุดที่ยังยืนอยู่ (ทหารป้อม → ประตูไม้ → ประตูเมือง)</li>
+        <li>แพ้ระลอกไหน ด่านนั้นพัง ถ้าแพ้ที่ประตูเมือง = <b>เสียเมือง</b></li>
+        <li>ยืนได้จนหมดเวลา = ได้รางวัล + เมืองขึ้นระดับ</li>
+      </ol>
+
+      <h3>ศึกป้องกันเมือง: ทีม NPC บุก</h3>
+      <ul>
+        <li>เริ่มศึก (<code>ป้องกันเมือง</code>) แล้ว <b>ทีม NPC จะขี่ม้าวิ่งเข้ามาทุก 3 นาที</b> ไม่รอทีมก่อน อยู่บนแผนที่พร้อมกันได้<b>สูงสุด 3 ทีม</b> <span class="tag no">ชั่วคราว</span></li>
+        <li>ทีม NPC วิ่งไปที่แนวป้องกันนอกสุดที่ยังเหลือ: รถศึกที่วางไว้ → ทหารป้อม → ประตูไม้ → ประตูเมือง</li>
+        <li><b>แตะที่ทีม NPC</b> = เข้าสู้ (หัวหน้าทีมเป็นคนแตะ) สู้ได้ทีละทีม ชนะ = ทีมนั้นหายไป แพ้ = ทีมนั้นทำลายแนวที่มันบุก</li>
+        <li>ทีมที่ถึงแนวแล้ว<b>ไม่มีใครสู้ภายใน 60 วินาที = แนวนั้นแตก</b> (บุกรถศึก = เฉพาะคันนั้นพัง คันอื่นไม่เกี่ยว) แล้วทุกทีมวิ่งไปแนวถัดไป ประตูเมืองแตก = เสียเมือง</li>
+        <li>ในศึกนี้<b>ขุนพลสำรองทุกตัวที่มีลงช่วยเติมช่อง</b>แบบหอนกยูง ศัตรูมีจำนวนเท่าฝั่งเรา</li>
+      </ul>
+
+      <p><b>วาปไปสมรภูมิ</b> (<code>ไปตีเมือง</code> / <code>ไปสมรภูมิ</code> / <code>ไปชิงเมือง</code> + เลขเมือง): จะวาปไป<b>หน้าทางเข้าสมรภูมิบนแผนที่ใหญ่</b> แล้วเดินเข้าประตูเอง (กันบัคเกิดในจุดที่เดินไม่ได้)</p>
+
+      <h3>NPC บุกยึดเมืองคืน (ทุกวัน)</h3>
+      <ul>
+        <li>ทุกเมืองที่กองทัพครอง จะโดน NPC บุก<b>วันละ 1 ครั้ง</b> เวลาสุ่มช่วง <b>19:00–23:00</b> (แต่ละเมืองเวลาไม่ตรงกัน) <span class="tag no">ชั่วคราว</span></li>
+        <li>บุกเฉพาะตอนมีคนในกองทัพออนไลน์ ถ้าไม่มีใครออนไลน์ทั้งคืน วันนั้นไม่บุก ไม่เสียอะไร</li>
+        <li>มีข้อความเตือนล่วงหน้า <b>10 นาที</b> (เตือนซ้ำตอนเหลือ 5 และ 1 นาที) ให้พิมพ์ <code>ไปสมรภูมิ &lt;เลข&gt;</code> เดินเข้าประตูสมรภูมิ แล้ว <code>ป้องกันเมือง</code></li>
+        <li><b>ป้องกันสำเร็จ:</b> ได้รางวัลป้องกันเมืองปกติ + โบนัส <b>ตำลึงทอง 30 และกล่องแฟชั่น 1 กล่อง</b> และเมืองขึ้นระดับ</li>
+        <li><b>ไม่มาป้องกัน:</b> เมืองลด 1 ระดับ และนับพลาด 1 ครั้ง <b>พลาด 3 วันติด = เสียเมือง</b> (ป้องกันสำเร็จครั้งเดียวนับใหม่เป็น 0)</li>
+        <li>อยากเล่นเวลาอื่น: พิมพ์ <code>ป้องกันเมือง</code> เองเมื่อไหร่ก็ได้ในวันนั้น นับเป็นการรับศึกบุกของวันนั้นเลย (ได้โบนัส และคืนนั้นไม่โดนบุกซ้ำ)</li>
+        <li>ครองหลายเมือง = ต้องป้องกันหลายเมืองต่อวัน</li>
+      </ul>
+
+      <h3>รางวัลศึกชิงเมือง</h3>
+      <ul>
+        <li><b>แต้มผลงาน:</b> ชนะแต่ละศึก = 2 × ผลรวมเลเวลศัตรู (แพ้ได้ 1/4) <span class="tag no">ชั่วคราว</span></li>
+        <li>ของตามแต้มผลงาน และของอันดับ 1–3 จากตารางรางวัลเกม <span class="tag ok">1.8</span></li>
+        <li><b>ของหลอม</b> + <b>ตำลึงทอง</b> 30 (อันดับ 1–3 +50, ครองเมืองได้ +30) <span class="tag no">ชั่วคราว</span></li>
+        <li><b>กล่องแฟชั่น:</b> อันดับ 1–3 ได้ทุกครั้ง คนอื่น 30% <span class="tag no">ชั่วคราว</span></li>
+        <li><b>เกียรติการรบ</b> = แต้มผลงาน ÷ 100 และ<b>ชื่อเสียงกองทัพ</b> = แต้มผลงาน ÷ 10 <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+    </div>
+
+    <div class="prose" id="sys-boss">
+      <h2>บอสกองทัพ + World BOSS</h2>
+      <p>เกม 1.8 มีตาราง World BOSS แต่ไม่มีบอสโลกให้เข้าไปตี server นี้เลย<b>ใช้บอสกองทัพแทน</b> <span class="tag no">ชั่วคราว</span></p>
+      <h3>บอสกองทัพ</h3>
+      <ul>
+        <li>เปิดหน้าต่างกองทัพ → บอสกองทัพ → ท้าสู้ ตีได้<b>วันละ 3 ครั้ง</b> สู้ได้ 10 รอบต่อครั้ง <span class="tag ok">1.8</span></li>
+        <li>HP บอสใช้ร่วมกันทั้งกองทัพ ตีหลายวันจนล้มได้ ล้มแล้วขั้นถัดไปจะแรงขึ้น</li>
+        <li><b>ตอนบอสล้ม</b> ทุกคนที่เคยตีได้:
+          <ul>
+            <li>รางวัลร่วม + รางวัลอันดับดาเมจ + รางวัลตามสัดส่วนดาเมจ <span class="tag ok">1.8</span></li>
+            <li>ของหลอม, ตำลึงทอง 10 (อันดับ 1–3 +30)</li>
+            <li>เกียรติการรบ 15 (อันดับ 1–3 ได้ 30)</li>
+            <li>กล่องแฟชั่น 1 กล่อง <span class="tag no">ชั่วคราว</span></li>
+          </ul>
+          คนที่ออฟไลน์จะได้ตอนล็อกอินครั้งถัดไป</li>
+        <li><b>ทุกครั้งที่ตี</b> มีโอกาส 10% ได้กล่องแฟชั่น <span class="tag no">ชั่วคราว</span></li>
+      </ul>
+      <h3>World BOSS (คะแนนรายสัปดาห์)</h3>
+      <ul>
+        <li><b>ดาเมจที่ทำใส่บอสกองทัพ = คะแนน World BOSS</b> สะสมรายสัปดาห์ (สัปดาห์ใหม่เริ่มวันเสาร์)</li>
+        <li>แต่ละสัปดาห์ใช้รางวัลของบอสคนละตัว วนไปตามตาราง 23 ตัว <span class="tag ok">1.8</span></li>
+        <li><b>รางวัลคะแนน:</b> ถึงเกณฑ์เมื่อไหร่ได้ทันที เช่น บอสตัวที่ 1: 1,000 ห่อคู่กายทหารบ้าน / 3,000 ถุงนำโชคผลึก / 6,000 เต็นท์ทหารพกพา / 10,000 บัตรท้ารบ World BOSS / 20,000 เครื่องดื่มต่อสู้เยา x5 / 50,000 หินวิเศษว่องไว / 160,000 หินวิเศษปัญญา / 200,000 หินวิเศษโจมตี / 800,000 ยันต์เทียนซือ <span class="tag ok">1.8</span></li>
+        <li><b>รางวัลอันดับประจำสัปดาห์:</b> ได้ตอนล็อกอินครั้งแรกของสัปดาห์ถัดไป อันดับ 1–10 ได้ของตามอันดับ คนอื่นได้รางวัลร่วม และได้รางวัลตามช่วงอันดับอีกชุด <span class="tag ok">1.8</span></li>
+        <li>ทุกครั้งที่ตีจะขึ้นข้อความ "World BOSS: คะแนนสัปดาห์นี้ +X รวม Y (ถัดไป Z)"</li>
+      </ul>
+    </div>
+
+    <div class="prose" id="sys-pass">
+      <h2>ซีซั่นพาส (ภารกิจรายวัน)</h2>
+      <ol>
+        <li>กดปุ่ม <b>ซีซั่นพาส</b> มุมขวาบน</li>
+        <li>ไปที่หน้าภารกิจ ทำภารกิจรายวันให้ครบ แล้วกด<b>รับ</b> ได้ข้อละ <b>75 แต้ม</b> (แต่ละข้อรับได้วันละ 1 ครั้ง) <span class="tag ok">1.8</span></li>
+        <li>ครบ <b>180 แต้ม = ขึ้น 1 ขั้น</b> (มีทั้งหมด 50 ขั้น) <span class="tag ok">1.8</span></li>
+        <li>กลับไปหน้าบัตรผ่าน กด<b>รับรางวัล</b> ได้ทั้ง<b>แถวฟรีและแถวพรีเมียม</b> (เปิดแถวพรีเมียมให้ทุกคนฟรี) <span class="tag no">ชั่วคราว</span></li>
+      </ol>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ภารกิจรายวัน</th><th>ทำอย่างไร</th></tr>
+        <tr><td>ผ่านดันเจี้ยนเดี่ยว 1 ครั้ง</td><td>ลงดันเจี้ยนเดี่ยวให้ผ่าน</td></tr>
+        <tr><td>ผ่านดันเจี้ยนกลุ่ม 1 ครั้ง</td><td>ลงดันเจี้ยนกลุ่มให้ผ่าน (ลงคนเดียวได้)</td></tr>
+        <tr><td>ต่อสู้กับ World BOSS</td><td>ตีบอสกองทัพ 1 ครั้ง</td></tr>
+        <tr><td>ต่อสู้ (จำนวนครั้ง)</td><td>สู้กับมอนสเตอร์ทั่วไป</td></tr>
+        <tr><td>ส่งตัวขุนพล / ส่งของขวัญเพื่อน</td><td><span class="todo">ยังทำไม่ได้ (server ยังไม่มีระบบนี้)</span></td></tr>
+      </table></div>
+      <p>ภารกิจรีเซ็ตทุกวัน ซีซั่นหนึ่งยาว 28 วัน (ซีซั่นนี้ 17 พ.ย. – 15 ธ.ค. 2026) แล้วเริ่มใหม่ <span class="tag no">ชั่วคราว</span></p>
+    </div>
+
+    <div class="prose" id="sys-rank">
+      <h2>ยศ (เกียรติการรบ)</h2>
+      <ul>
+        <li>สะสม<b>เกียรติการรบ</b>ให้ครบ ยศจะขึ้นเอง มี 42 ขั้น ได้ HP / SP / ป้องกัน / ว่องไวเพิ่มถาวร <span class="tag ok">1.8</span></li>
+        <li><b>ได้เกียรติจาก:</b> ศึกชิงเมือง (แต้มผลงาน ÷ 100) และบอสกองทัพล้ม (15, อันดับ 1–3 ได้ 30) <span class="tag no">ชั่วคราว</span></li>
+        <li>ในเกมไม่มีหน้าจอยศ พิมพ์ <code>ยศ</code> เพื่อดู โบนัสจะรวมอยู่ในตัวเลข<b>ช่องกลาง (อุปกรณ์)</b> ของหน้าสถานะ</li>
+      </ul>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ขั้น</th><th>เกียรติที่ต้องใช้</th><th>HP</th><th>SP</th><th>ป้องกัน</th><th>ว่องไว</th></tr>
+        <tr><td>1</td><td>20</td><td>+5</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr><td>5</td><td>64</td><td>+25</td><td>+5</td><td>–</td><td>–</td></tr>
+        <tr><td>9</td><td>108</td><td>+45</td><td>+25</td><td>+1</td><td>–</td></tr>
+        <tr><td>12</td><td>141</td><td>+60</td><td>+40</td><td>+2</td><td>+1</td></tr>
+        <tr><td>15</td><td>174</td><td>+75</td><td>+55</td><td>+3</td><td>+2</td></tr>
+        <tr><td>20</td><td>229</td><td>+100</td><td>+80</td><td>+4</td><td>+3</td></tr>
+        <tr><td>24</td><td>300</td><td>+120</td><td>+100</td><td>+6</td><td>+5</td></tr>
+        <tr><td>30</td><td>430</td><td>+150</td><td>+130</td><td>+8</td><td>+7</td></tr>
+        <tr><td>35</td><td>580</td><td>+200</td><td>+180</td><td>+9</td><td>+8</td></tr>
+        <tr><td>39</td><td>700</td><td>+240</td><td>+220</td><td>+11</td><td>+10</td></tr>
+        <tr><td>40</td><td>800</td><td>+300</td><td>+280</td><td>+20</td><td>+15</td></tr>
+        <tr><td>41</td><td>1,300</td><td>+400</td><td>+380</td><td>+30</td><td>+20</td></tr>
+        <tr><td><b>42</b></td><td>2,000</td><td><b>+500</b></td><td><b>+480</b></td><td><b>+40</b></td><td><b>+25</b></td></tr>
+      </table></div>
+    </div>
+
+    <div class="prose" id="sys-fashion">
+      <h2>แฟชั่น: 2 แบบ ไม่เหมือนกัน</h2>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th></th><th>แฟชั่นอัลบั้ม (831 ชิ้น)</th><th>แฟชั่นวิวัฒน์ได้ (34 ชิ้น)</th></tr>
+        <tr><td>ใช้ยังไง</td><td>ใส่ลงอัลบั้ม (ไอเทมหายจากกระเป๋า)</td><td>สวมใส่ แล้ววิวัฒน์ขึ้นระดับ</td></tr>
+        <tr><td>ได้อะไร</td><td>แต้มสะสม ครบขั้นได้ค่าสถานะถาวร ใช้กับทุกตัวละครในบัญชีและขุนพล</td><td>ค่าสถานะเฉพาะตอนสวม เฉพาะตัวที่สวม</td></tr>
+        <tr><td>ตัวอย่าง</td><td>ชุดในหน้าอัลบั้ม</td><td>ชุดตุ๊กตาดิน, ชุดผีเสื้อ, ชุดปฏิปักษ์ยุทธภพ, ชุดแฟชั่นไร้เขต</td></tr>
+      </table></div>
+      <p>สองกลุ่มนี้<b>แยกกันเด็ดขาด</b> <span class="tag ok">1.8</span> แฟชั่นวิวัฒน์ได้ใส่อัลบั้มไม่ได้ ไม่ต้องกลัวเผลอใส่แล้วระดับหาย</p>
+
+      <h3>วิวัฒนาการแฟชั่น (หน้าต่างหลอม → วิวัฒนาการ)</h3>
+      <ol>
+        <li><b>ถอดชิ้นที่จะวิวัฒน์ออกก่อน</b> ให้อยู่ในกระเป๋า (ถ้าสวมอยู่ เกมจะไปเลือกชิ้นอื่นแทน)</li>
+        <li>ช่องแรก: ชิ้นหลัก / ช่องสอง: <b>ชิ้นเดียวกันอีก 1 ชิ้น</b> เป็นวัตถุดิบ</li>
+        <li>(ตั้งแต่ระดับ 3) ใส่<b>ม้วนอวยพรวิวัฒนาการ</b>เพิ่มโอกาสได้: 10% / 20% / 60% / 100%</li>
+        <li>กดวิวัฒนาการ <b>ล้มเหลว = ระดับไม่ลด</b> แต่เสียวัตถุดิบ เงิน และม้วน</li>
+      </ol>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ระดับ</th><th>เงินที่ใช้</th><th>โอกาส (ไม่ใส่ม้วน)</th></tr>
+        <tr><td>0 → 1</td><td>30,000</td><td>100%</td></tr>
+        <tr><td>1 → 2</td><td>50,000</td><td>100%</td></tr>
+        <tr><td>2 → 3</td><td>80,000</td><td>100%</td></tr>
+        <tr><td>3 → 4</td><td>120,000</td><td>90%</td></tr>
+        <tr><td>4 → 5</td><td>170,000</td><td>80%</td></tr>
+        <tr><td>5 → 6</td><td>230,000</td><td>70%</td></tr>
+        <tr><td>9 → 10</td><td>570,000</td><td>30%</td></tr>
+        <tr><td>10 ขึ้นไป</td><td>30,000 + 5,000 × (ระดับ+3) × ระดับ</td><td>20%</td></tr>
+      </table></div>
+      <p>สูตรเงินและโอกาส <span class="tag no">ชั่วคราว</span> ค่าที่ได้ต่อระดับ <span class="tag ok">1.8</span>: ค่าต่อระดับ × ระดับ และทุก 5 ระดับได้โบนัสเพิ่ม (เช่น หมวกตุ๊กตาดิน LV.10 ได้โจมตี +11 HP +11) ระดับขึ้นเป็น <b>+N</b> บนไอคอน</p>
+
+      <h3>แฟชั่นหาได้จากไหน (ไม่มีร้านค้าเติมเงิน)</h3>
+      <p>ใน 1.8 แฟชั่นเกือบทั้งหมดขายในร้านเติมเงิน server นี้เลยเอา<b>กล่องสุ่ม / บัตรเลือกแฟชั่นของ 1.8 จำนวน 53 แบบ</b> (ครอบคลุมแฟชั่นครบทั้ง 865 ชิ้น รวมแฟชั่นวิวัฒน์ได้ทั้ง 34 ชิ้น) มาเป็นของดรอป <span class="tag no">ชั่วคราว</span></p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ที่ดรอป</th><th>โอกาส</th></tr>
+        <tr><td>บอสกองทัพล้ม</td><td>ทุกคนที่ตีได้ 1 กล่อง</td></tr>
+        <tr><td>ตีบอสกองทัพแต่ละครั้ง</td><td>10%</td></tr>
+        <tr><td>ศึกชิงเมือง</td><td>อันดับ 1–3 ได้ทุกครั้ง, คนอื่น 30%</td></tr>
+        <tr><td>หอนกยูง</td><td>ชั้นที่ 5, 10, 15, 20, … (รางวัลผ่านชั้น)</td></tr>
+        <tr><td>ดันเจี้ยน (ชนะ)</td><td>เดี่ยว 5%, กลุ่ม 10%</td></tr>
+      </table></div>
+      <p>ตัวอย่างกล่อง: กล่องของขวัญมังกรศักดิ์สิทธิ์, บัตรเลือกผีเสื้อ, บัตรเลือกปฏิปักษ์ยุทธภพ, บัตรเลือกแฟชั่นไร้เขต I, ตั๋วชุดฝันที่เป็นจริง, บัตรเลือกชุดเจ้ามหาสมุทร ฯลฯ ชุดกระดูกอเวจี 5 ชิ้นดรอปเป็นชิ้นตรงๆ <b>บัตรเลือกใหญ่ 4 ใบ</b> (เลือกได้ 145–291 ชุด) ออกยากกว่ากล่องอื่น 3 เท่า</p>
+    </div>
+
+    <div class="prose" id="sys-pill">
+      <h2>ยาเพิ่ม HP / SP ถาวร</h2>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ไอเทม</th><th>ใช้กับ</th><th>ได้</th><th>สูงสุด</th></tr>
+        <tr><td>น้ำหยกร่างแกร่ง</td><td>ตัวละคร</td><td>HP สูงสุด +50</td><td>50 เม็ด</td></tr>
+        <tr><td>น้ำหยกมายา</td><td>ตัวละคร</td><td>SP สูงสุด +10</td><td>50 เม็ด</td></tr>
+        <tr><td>ยาเซียนร่างแกร่ง</td><td>ขุนพล</td><td>HP สูงสุด +50</td><td>50 เม็ด ต่อขุนพล 1 ตัว</td></tr>
+        <tr><td>ยาเซียนมายา</td><td>ขุนพล</td><td>SP สูงสุด +10</td><td>50 เม็ด ต่อขุนพล 1 ตัว</td></tr>
+      </table></div>
+      <ul>
+        <li>ยาของขุนพล: <b>เลือกขุนพลก่อน</b> แล้วค่อยกดใช้</li>
+        <li>ดูจำนวนที่ใช้ไปแล้วได้ในหน้ารายละเอียด (เช่น 5/50) ครบ 50 แล้วใช้ต่อไม่ได้ ใช้ทั้งกองจะหักเท่าที่ใช้ได้</li>
+        <li>ค่าต่อเม็ด <span class="tag no">ชั่วคราว</span> (ตามเกม PC) หาได้จากความสำเร็จ กล่องสุ่ม รางวัลล็อกอิน และดันเจี้ยน <span class="tag ok">1.8</span></li>
+      </ul>
+    </div>
+
+    <div class="prose" id="sys-ingot">
+      <h2>ตำลึงทอง</h2>
+      <p>ได้เป็นไอเทม "ตำลึง" (10 / 30 / 50) <b>กดใช้เพื่อเติมเข้ายอดตำลึงทอง</b> (ไอคอนทองมุมซ้ายบน) <span class="tag no">ชั่วคราว</span></p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>ได้จาก</th><th>จำนวน</th></tr>
+        <tr><td>ศึกชิงเมือง</td><td>30, อันดับ 1–3 +50, ครองเมืองได้ +30</td></tr>
+        <tr><td>บอสกองทัพล้ม</td><td>10, อันดับ 1–3 +30</td></tr>
+        <tr><td>แลกกับพ่อค้าพาหนะ (วันละครั้ง)</td><td>เงิน 100,000 → 10</td></tr>
+      </table></div>
+    </div>
+
+    <div class="prose" id="sys-merchant">
+      <h2>พ่อค้าพาหนะ (คุยด้วยการกระซิบ)</h2>
+      <p>ยืนอยู่ที่<b>ประตูเมืองจัวจวิ้น</b> ข้างคนเลี้ยงม้า ใช้วิธี<b>กระซิบหา "พ่อค้าพาหนะ"</b></p>
+      <div class="tblwrap"><table class="tbl">
+        <tr><th>กระซิบ</th><th>ได้อะไร</th></tr>
+        <tr><td><code>ยา</code></td><td>รายการยาพาหนะพร้อมเลข: 1 โจมตี, 2 ปัญญา, 3 ป้องกัน, 4 HP, 5 SP (เม็ดละ 200), 6 ยาเลื่อนขั้นพาหนะ (เม็ดละ 500)</td></tr>
+        <tr><td><code>1 100</code></td><td>ซื้อยาเลข 1 จำนวน 100 เม็ด (ครั้งละไม่เกิน 999)</td></tr>
+        <tr><td><code>รายการ</code></td><td>รายการสกินพาหนะ (เริ่มที่เลข 10) กระซิบเลขหรือชื่อเพื่อเลือก แล้วกระซิบ <code>ซื้อ</code></td></tr>
+        <tr><td><code>แลก</code></td><td>แลกเงิน 100,000 เป็นตำลึง 10 (วันละครั้ง)</td></tr>
+      </table></div>
+      <p>ราคาทั้งหมด <span class="tag no">ชั่วคราว</span></p>
+    </div>
+  </section>
+
+
+  <section class="page" id="help">
+    <div class="prose">
+      <h2>ของดรอปทำงานอย่างไร (server นี้)</h2>
+      <p>มอนสเตอร์แต่ละตัวมีของดรอปได้ 6 ช่อง: ช่อง 1–3 เป็น<b>ของปกติ</b> ช่อง 4–6 เป็น<b>ของหายาก</b> (กรอบสีส้มในการ์ด)</p>
+      <ul>
+        <li>ฆ่ามอนสเตอร์ 1 ตัว มีโอกาสดรอป <b><span id="hrate">50</span>%</b> ได้ของ 1 ชิ้น</li>
+        <li>ในนั้น <b><span id="hnorm">42</span>%</b> สุ่มจากของปกติ และ <b>8%</b> สุ่มจากของหายาก (ถ้ากลุ่มนั้นว่าง จะสุ่มจากอีกกลุ่มแทน)</li>
+        <li>ตัวเลข % ในการ์ดคือโอกาสต่อการฆ่า 1 ตัว ของแต่ละชิ้น</li>
+      </ul>
+      <div class="note">client 1.8 ไม่มีตารางดรอปมาด้วย (ดรอปเป็นของฝั่ง server) server นี้จึงใช้รายการดรอปของ NPC เลขเดียวกันจากไฟล์ PC <code>Npc.Dat</code> และแสดงเฉพาะไอเทมที่มีใน 1.8 มอนสเตอร์ที่มีแค่ใน 1.8 (ป้าย “ใหม่ 1.8”) จึงยังไม่มีของดรอป</div>
+      <h2>ที่มาของข้อมูลอื่น</h2>
+      <ul>
+        <li>ชื่อ เลเวล ค่าสถานะ ธาตุ สกิล และ “จับได้หรือไม่” มาจาก <code>Npc_C.dat</code> ของ 1.8</li>
+        <li>ที่อยู่ของมอนสเตอร์/NPC ร้านค้า และทางออกแผนที่ มาจาก <code>Eve.emg</code> ของ 1.8 ชื่อแผนที่มาจาก <code>SceneSet_C.dat</code></li>
+        <li>ไอเทมมาจาก <code>Item_C.dat</code> สกิลมาจาก <code>Skill_C.dat</code> ภาพตัวละครมาจาก <code>Jma/*.jmxa</code> ไอคอนมาจาก <code>ETCPmg/*.pmg</code> ของ 1.8</li>
+        <li>“พบแบบสุ่ม” = เดินในพื้นที่ของแผนที่แล้วเจอ, “ยืนบนแผนที่” = กดที่ตัวเพื่อสู้, “ในอีเวนต์” = เจอในการต่อสู้ของเควส/อีเวนต์</li>
+      </ul>
+    </div>
+  </section>
+  <section class="page" id="xweap">
+    <div class="prose">
+      <h2>อาวุธพิเศษคืออะไร</h2>
+      <p>อาวุธพิเศษ (Item_C หมวด 87) คืออาวุธประจำตัวของ<b>ขุนพลตัวเดียว</b> คำอธิบายในเกม: “มีเพียง [ชื่อขุนพล] ที่สามารถแสดงอานุภาพพลังได้ทั้งหมด” ใส่ช่องอาวุธ ใส่ได้ตั้งแต่เลเวล 1 ทั้งหมดมี 106 ชิ้น</p>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z</h2>
+      <p>เปิดกล่อง Z ได้<b>กล่องย่อย 1 ใบ</b> แล้วเปิดกล่องย่อยได้อาวุธ 1 ชิ้น (ในกล่องย่อยเดียวกันทุกชิ้นโอกาสเท่ากัน) ตัวเลขจาก <code>BlissBag_C.dat</code></p>
+      <table class="tbl"><tr><th>กล่องย่อย</th><th>โอกาสจาก Z</th><th>จำนวนอาวุธ</th></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z-MVS</td><td>2%</td><td>3</td></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z-IV</td><td>3%</td><td>15</td></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z-III</td><td>15%</td><td>16</td></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z-II</td><td>30%</td><td>21</td></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z-I</td><td>50%</td><td>23</td></tr>
+        <tr><td>กล่องสุ่มอาวุธพิเศษ Z2-IV</td><td>กล่องแยก ไม่ได้อยู่ใต้ Z</td><td>16</td></tr>
+      </table>
+      <h2>อาวุธของขุนพลที่เรามี</h2>
+      <ul>
+        <li>ตั๋งโต๊ะ: <b>ขวานรบแดงฉาน</b></li>
+        <li>เยี่ยนเตียวเสี่ย: <b>ขวานรบรุ่งโรจน์</b></li>
+        <li>อ๋องจั่วเสียน: <b>ทวนเหล็กแหลมน้ำเงิน</b></li>
+      </ul>
+      <p>ทั้ง 3 ชิ้นอยู่ใน Z-I (1 ใน 23) เปิดจากกล่อง Z ได้ชิ้นที่ต้องการประมาณ 2.2% ต่อกล่อง</p>
+      <div class="note"><b>สถานะบน server นี้:</b> <span class="ok">ทำแล้ว</span> เปิดกล่องได้, ใส่ให้ขุนพลได้ ·
+      <span class="todo">ยังไม่มี</span> พลังพิเศษ: ในข้อมูล 1.8 อาวุธพิเศษมีค่าสถานะ 0 ทุกค่า พลังจริงยังหาไม่เจอ ใส่แล้วได้แค่หน้าตา<br>
+      ข้อมูลผูกอาวุธกับขุนพลร่างแรก ยังไม่รู้ว่าร่างจุติ (เช่น ตั๋งโต๊ะ / เยี่ยนเตียวเสี่ยของเรา) นับเป็นเจ้าของด้วยไหม<br>
+      ชิ้นที่ไม่มีใน Item_C (Z-MVS 4 ชิ้น, Z-IV และ Z2-IV อย่างละ 1) server ตัดออกจากการสุ่ม ตารางด้านล่างแสดงโอกาสหลังตัดแล้ว<br>
+      ช่องทางได้กล่อง: ร้านค้าในเกมไม่ได้ขาย ยังไม่ได้ตรวจช่องทางอื่น</div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z-MVS</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>เด้งดึ๋งรับตรุษจีน</td><td>ไช่เหวินจีชุดกี่เพ้า</td><td>33.33%</td></tr>
+        <tr><td>ไม้บรรทัดแห่งวินัย</td><td>เจินจีชุดคุณครู</td><td>33.33%</td></tr>
+        <tr><td>TS 99 ProMAX</td><td>เตียวเสี้ยนชุดนักเรียน</td><td>33.33%</td></tr>
+      </table></div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z-IV</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>บัญชาใต้หล้า</td><td>หยางฮู่</td><td>6.67%</td></tr>
+        <tr><td>ปืนฉีดน้ำฤดูร้อน</td><td>เยี่ยนเตียวเสียชุดว่ายน้ำ</td><td>6.67%</td></tr>
+        <tr><td>ดาบอัสนีทลายฟ้า</td><td>โจยอย</td><td>6.67%</td></tr>
+        <tr><td>กรงเล็บโลหิต</td><td>จ้าวภูตปีศาจ</td><td>6.67%</td></tr>
+        <tr><td>กระบี่แห่งการยึดมั่น</td><td>แฮหัวป๋า</td><td>6.67%</td></tr>
+        <tr><td>ธงสังหารทัพ</td><td>เตงงาย</td><td>6.67%</td></tr>
+        <tr><td>กระบี่เขตแคว้นไร้สอง</td><td>หานซิ่น</td><td>6.67%</td></tr>
+        <tr><td>ดาบสายฟ้าปาอ๋อง</td><td>ปาอ๋องเซี่ยงหวี่</td><td>6.67%</td></tr>
+        <tr><td>คมดาบเป๊กเต้</td><td>หลิวปังจะ</td><td>6.67%</td></tr>
+        <tr><td>กระบี่รับแขก</td><td>เถ้าแก่โรงเตี๊ยม</td><td>6.67%</td></tr>
+        <tr><td>เรียกขวัญปัดเป่า</td><td>แม่หมอเรียกขวัญ</td><td>6.67%</td></tr>
+        <tr><td>กระบี่ปาอ๋อง</td><td>เซี่ยงหวี่</td><td>6.67%</td></tr>
+        <tr><td>ค้อนทองคำโจวอี้</td><td>จูเก่อกั่ว</td><td>6.67%</td></tr>
+        <tr><td>ลูกดอกสลาตันม่วง</td><td>หวางหยวนจี</td><td>6.67%</td></tr>
+        <tr><td>ยักษ์แมวห้าวหาญ</td><td>หวังอี้</td><td>6.67%</td></tr>
+      </table></div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z-III</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>ดาบอิงฟ้าจี้หยาง</td><td>โจโฉ</td><td>6.25%</td></tr>
+        <tr><td>ปัดเป่าสมาธิ</td><td>กุยแก</td><td>6.25%</td></tr>
+        <tr><td>ทวนปาอ๋อง</td><td>ม้าเฉียว</td><td>6.25%</td></tr>
+        <tr><td>หอกงูจั้งปา</td><td>เตียวหุย</td><td>6.25%</td></tr>
+        <tr><td>ทวนหลงตาน</td><td>จูล่ง</td><td>6.25%</td></tr>
+        <tr><td>ง้าวนิลนาคะ</td><td>กวนอู</td><td>6.25%</td></tr>
+        <tr><td>กระบี่ยาวแถบขาว</td><td>กวนอิ๋นผิง</td><td>6.25%</td></tr>
+        <tr><td>กระบี่ยาวกุนซือ</td><td>จิวยี่</td><td>6.25%</td></tr>
+        <tr><td>ง้าวคู่ครอบนภา</td><td>ลิโป้</td><td>6.25%</td></tr>
+        <tr><td>พรมไร้ลักษณ์</td><td>ฝ่าเจิ้ง</td><td>6.25%</td></tr>
+        <tr><td>กระบี่โค้งประกาย</td><td>สุมาอี้</td><td>6.25%</td></tr>
+        <tr><td>พัดขนนกขาวมังกร</td><td>ขงเบ้ง</td><td>6.25%</td></tr>
+        <tr><td>เครื่องเวทย์หงส์เพลิง</td><td>บังทอง</td><td>6.25%</td></tr>
+        <tr><td>กระบี่คู่เขี้ยวจันทรา</td><td>ลกซุน</td><td>6.25%</td></tr>
+        <tr><td>ทวนทะยาน</td><td>บุนเอ๋ง</td><td>6.25%</td></tr>
+        <tr><td>ไม้เท้าม่านตะวัน</td><td>คาโอรุ</td><td>6.25%</td></tr>
+      </table></div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z-II</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>บอลวิญญาณเวทย์เต๋า</td><td>เตียวก๊ก</td><td>4.76%</td></tr>
+        <tr><td>ทวนหนักเหล็กแหลม</td><td>แฮหัวตุ้น</td><td>4.76%</td></tr>
+        <tr><td>ดาบโลกันต์ร้อน</td><td>แฮหัวเอี๋ยน</td><td>4.76%</td></tr>
+        <tr><td>พัดขนนกเจ็ดสี</td><td>เจินมี่</td><td>4.76%</td></tr>
+        <tr><td>พู่กันมายาอนันต์</td><td>ต่งเจา</td><td>4.76%</td></tr>
+        <tr><td>ไม้เท้าสยบวิญญาณ</td><td>เจี่ยงจี้</td><td>4.76%</td></tr>
+        <tr><td>กระบี่คู่</td><td>เล่าปี่</td><td>4.76%</td></tr>
+        <tr><td>ดาบใหญ่ขุนพล</td><td>กวนผิง</td><td>4.76%</td></tr>
+        <tr><td>ดาบคู่เขี้ยวจันทรา</td><td>กำเหลง</td><td>4.76%</td></tr>
+        <tr><td>คมดาบปีกสลัด</td><td>ซุนเจียน</td><td>4.76%</td></tr>
+        <tr><td>มีดคู่ไร้แสง</td><td>ซุนเซ็ก</td><td>4.76%</td></tr>
+        <tr><td>พัดหยกเขียว</td><td>จางหง</td><td>4.76%</td></tr>
+        <tr><td>ไม้เท้าตี้หลิง</td><td>เสี่ยวเฉียว</td><td>4.76%</td></tr>
+        <tr><td>กระบี่บุปผาแดง</td><td>ซุนซั่งเซียง</td><td>4.76%</td></tr>
+        <tr><td>พัดขนนกสวรรค์</td><td>เฉินกง</td><td>4.76%</td></tr>
+        <tr><td>เคียวยาวแสงยะเยือก</td><td>สวินไฉ่</td><td>4.76%</td></tr>
+        <tr><td>กระบี่แก้วเจียระไน</td><td>ไช่เหวินจี</td><td>4.76%</td></tr>
+        <tr><td>กรงเล็บหมียักษ์</td><td>เหยียนไป๋หู่</td><td>4.76%</td></tr>
+        <tr><td>ไม้เท้าเน่าเปื่อย</td><td>ไต้ซือผู่จิง</td><td>4.76%</td></tr>
+        <tr><td>ดาบยาวมรกต</td><td>ฮองตง</td><td>4.76%</td></tr>
+        <tr><td>พัดขนนกผลึกขาว</td><td>สือกว่างหยวน</td><td>4.76%</td></tr>
+      </table></div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z-I</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>ไม้เท้าสามง่าม</td><td>เตียวโป้</td><td>4.35%</td></tr>
+        <tr><td>พรมทักษะสวรรค์</td><td>เตียวเหลียง</td><td>4.35%</td></tr>
+        <tr><td>คมขวานคู่สีขาว</td><td>สวีห่วง</td><td>4.35%</td></tr>
+        <tr><td>พัดจันทร์สว่าง</td><td>สวินอวี้</td><td>4.35%</td></tr>
+        <tr><td>ทวนรบทองคำ</td><td>โจเจียง</td><td>4.35%</td></tr>
+        <tr><td>ทวนแหลมทองคำ</td><td>เคาทู</td><td>4.35%</td></tr>
+        <tr><td>ไม้เท้าวายุเถามู่</td><td>หวงเย่อิง</td><td>4.35%</td></tr>
+        <tr><td>ทวนเทพวารี</td><td>ไท่สื่อฉือ</td><td>4.35%</td></tr>
+        <tr><td>ดาบคู่ไฟฟ้า</td><td>ลิบอง</td><td>4.35%</td></tr>
+        <tr><td>มีดเขียวคราม</td><td>โจวไท่</td><td>4.35%</td></tr>
+        <tr><td>ดาบจักรพรรดิ</td><td>ซุนกวน</td><td>4.35%</td></tr>
+        <tr><td>พัดขนนกหลากสี</td><td>ต้าเฉียว</td><td>4.35%</td></tr>
+        <tr><td>ดาบรบคลั่ง</td><td>จี้หลิง</td><td>4.35%</td></tr>
+        <tr><td>ขวานรบแดงฉาน</td><td><b>ตั๋งโต๊ะ</b></td><td>4.35%</td></tr>
+        <tr><td>ไม้เท้ารุ่งโรจน์</td><td>เตียวเสี้ยน</td><td>4.35%</td></tr>
+        <tr><td>ม้วนเทพเยียวยา</td><td>จี๋ผิง</td><td>4.35%</td></tr>
+        <tr><td>พู่กันขนนกกระเรียนขาว</td><td>หม่าเหลียง</td><td>4.35%</td></tr>
+        <tr><td>ไม้เท้าเทียนซือ</td><td>จางหลู่</td><td>4.35%</td></tr>
+        <tr><td>ทวนเหล็กแหลมน้ำเงิน</td><td><b>อ๋องจั่วเสียน</b></td><td>4.35%</td></tr>
+        <tr><td>พรมเทียนอี</td><td>ชุยโจวผิง</td><td>4.35%</td></tr>
+        <tr><td>พัดครามม่วง</td><td>เสี่ยวจิน</td><td>4.35%</td></tr>
+        <tr><td>ดาบจ้าวหมาป่า</td><td>หลูข่า</td><td>4.35%</td></tr>
+        <tr><td>ขวานรบรุ่งโรจน์</td><td><b>เยี่ยนเตียวเสี่ย</b></td><td>4.35%</td></tr>
+      </table></div>
+      <h2>กล่องสุ่มอาวุธพิเศษ Z2-IV</h2>
+      <div class="tblwrap"><table class="tbl"><tr><th>อาวุธ</th><th>ขุนพลเจ้าของ</th><th>โอกาส</th></tr>
+        <tr><td>ดาบเมฆาวารีพิทักษ์</td><td>ลกข้อง</td><td>6.25%</td></tr>
+        <tr><td>ดาบอัสนีทลายฟ้า</td><td>โจยอย</td><td>6.25%</td></tr>
+        <tr><td>กระบี่แห่งการยึดมั่น</td><td>แฮหัวป๋า</td><td>6.25%</td></tr>
+        <tr><td>บัญชาใต้หล้า</td><td>หยางฮู่</td><td>6.25%</td></tr>
+        <tr><td>ธงสังหารทัพ</td><td>เตงงาย</td><td>6.25%</td></tr>
+        <tr><td>กระบี่เขตแคว้นไร้สอง</td><td>หานซิ่น</td><td>6.25%</td></tr>
+        <tr><td>ดาบสายฟ้าปาอ๋อง</td><td>ปาอ๋องเซี่ยงหวี่</td><td>6.25%</td></tr>
+        <tr><td>คมดาบเป๊กเต้</td><td>หลิวปังจะ</td><td>6.25%</td></tr>
+        <tr><td>ปืนฉีดน้ำฤดูร้อน</td><td>เยี่ยนเตียวเสียชุดว่ายน้ำ</td><td>6.25%</td></tr>
+        <tr><td>กรงเล็บโลหิต</td><td>จ้าวภูตปีศาจ</td><td>6.25%</td></tr>
+        <tr><td>กระบี่รับแขก</td><td>เถ้าแก่โรงเตี๊ยม</td><td>6.25%</td></tr>
+        <tr><td>เรียกขวัญปัดเป่า</td><td>แม่หมอเรียกขวัญ</td><td>6.25%</td></tr>
+        <tr><td>กระบี่ปาอ๋อง</td><td>เซี่ยงหวี่</td><td>6.25%</td></tr>
+        <tr><td>ค้อนทองคำโจวอี้</td><td>จูเก่อกั่ว</td><td>6.25%</td></tr>
+        <tr><td>ลูกดอกสลาตันม่วง</td><td>หวางหยวนจี</td><td>6.25%</td></tr>
+        <tr><td>ยักษ์แมวห้าวหาญ</td><td>หวังอี้</td><td>6.25%</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="data.js"></script>
+<script>
+const G = window.GUIDE, $ = id => document.getElementById(id);
+const root = document.documentElement;
+try { const t = localStorage.getItem("tsguide-theme"); if (t) root.dataset.theme = t; } catch(e) {}
+$("theme").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("tsguide-theme", root.dataset.theme); } catch(e) {}
+};
+const tabs = [...document.querySelectorAll("#tabs button")];
+function show(p){ tabs.forEach(b => b.classList.toggle("on", b.dataset.p === p)); document.querySelectorAll("section.page").forEach(s => s.classList.toggle("on", s.id === p)); window.scrollTo(0,0); }
+tabs.forEach(b => b.onclick = () => show(b.dataset.p));
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = n => Number(n).toLocaleString("th-TH");
+const EL = ["ไม่มี","ดิน","น้ำ","ไฟ","ลม","จิต","?","แสง","มืด"];
+const FIT = ["","หมวก","เสื้อ","อาวุธ","ข้อมือ","รองเท้า","พิเศษ"];
+const ATTR = {24:"ธาตุ",25:"HP",26:"SP",27:"INT",28:"ATK",29:"DEF",30:"AGI",31:"HPX",32:"SPX",35:"เลเวล",36:"EXP",37:"แต้มสกิล",
+  101:"ATK %",102:"DEF %",103:"คริติคอล %",104:"แรงคริติคอล %",105:"หลบ %",106:"แม่นยำ %",107:"HP สูงสุด %",108:"SP สูงสุด %",109:"INT %",
+  205:"HP สูงสุด",206:"SP สูงสุด",207:"HP สูงสุด",208:"SP สูงสุด",210:"ATK",211:"DEF",212:"INT",214:"AGI",218:"HPX",219:"SPX"};
+const QUAL = ["","เขียว","ฟ้า","ม่วง","แดง"];
+const mapName = m => G.maps[m] || "";
+const mapLabel = m => (mapName(m) ? mapName(m) + " " : "") + "(" + m + ")";
+const monById = {}; G.mons.forEach(m => monById[m.id] = m);
+const DR = 50, NORM = DR - 8, RARE = 8;
+$("hrate").textContent = DR; $("hnorm").textContent = NORM;
+
+function chipList(arr, n){
+  if (arr.length <= n) return `<div class="chips">${arr.join("")}</div>`;
+  return `<div class="chips">${arr.slice(0, n).join("")}<button class="more" onclick="this.parentNode.outerHTML='<div class=&quot;chips&quot;>'+decodeURIComponent('${encodeURIComponent(arr.join("")).replace(/'/g, "%27")}')+'</div>'">+${arr.length - n} อื่น ๆ</button></div>`;
+}
+const mapChips = (ms, n=6) => chipList(ms.map(m => `<button class="chip" data-map="${m}">${esc(mapLabel(m))}</button>`), n);
+function itemChip(id, rare, pct){
+  const it = G.items[id]; if (!it) return "";
+  const ic = it.ic ? `<img src="img/i${it.ic}.png" alt="" loading="lazy">` : "";
+  return `<button class="chip${rare ? " rare" : ""}" data-item="${id}">${ic}${esc(it.n)}${pct ? ` <span class="pct">${pct}</span>` : ""}</button>`;
+}
+function dropPct(m, rare){
+  const n = m.dr.length, r = m.rd.length;
+  let p;
+  if (!rare) p = n ? (r ? NORM : DR) / n : 0; else p = r ? (n ? RARE : DR) / r : 0;
+  return (Math.round(p * 10) / 10) + "%";
+}
+// one chip per item: the same item in several slots adds up (per kill)
+function merged(m){
+  const out = new Map();
+  [[m.dr, 0], [m.rd, 1]].forEach(([l, r]) => l.forEach(i => { const k = i + ":" + r; const p = parseFloat(dropPct(m, r)); out.set(k, out.has(k) ? [i, r, out.get(k)[2] + p] : [i, r, p]); }));
+  return [...out.values()].map(([i, r, p]) => [i, r, Math.round(p * 10) / 10]);
+}
+const statsBox = m => `<div class="stats"><span>HP <b>${num(m.hp)}</b></span><span>SP <b>${num(m.sp)}</b></span><span>INT <b>${m.int}</b></span>
+  <span>ATK <b>${m.atk}</b></span><span>DEF <b>${m.df}</b></span><span>AGI <b>${m.agi}</b></span></div>`;
+function skillLine(s){
+  const k = G.skills[s]; if (!k) return "";
+  const ic = k.ic ? `<img class="sic" src="img/s${s}.png" alt="">` : "";
+  return `<button class="chip" data-skill="${s}">${ic}${esc(k.n)}</button>`;
+}
+const posText = (pos, n=4) => pos.length ? `<div class="pos">${pos.slice(0, n).map(([m, x, y]) => `${esc(mapLabel(m))} X:${x} Y:${y}`).join(" · ")}${pos.length > n ? " …" : ""}</div>` : "";
+
+// ---------- monsters ----------
+let mLimit = 60;
+function monCard(m){
+  const pic = m.img ? `<img src="img/p${m.img}.png" alt="" loading="lazy">` : "";
+  const where = [];
+  if (m.e.length) where.push(`<div class="row"><span class="k">พบแบบสุ่ม:</span>${mapChips(m.e)}</div>`);
+  if (m.w.length) where.push(`<div class="row"><span class="k">ยืนบนแผนที่ (กดสู้):</span>${mapChips(m.w)}</div>`);
+  if (m.v.length) where.push(`<div class="row"><span class="k">ในอีเวนต์/เควส:</span>${mapChips(m.v, 4)}</div>`);
+  const drops = merged(m).map(([i, r, p]) => itemChip(i, r, p + "%"));
+  return `<div class="card"><div class="pic">${pic}</div><div class="body">
+    <div class="name">${esc(m.n)} <span class="lv">Lv ${m.lv} · #${m.id}</span> <span class="badge el${m.el}">${EL[m.el] || "?"}</span>
+      ${m.c ? '<span class="tag ok">จับได้</span>' : '<span class="tag">จับไม่ได้</span>'} ${m.new ? '<span class="badge new">ใหม่ 1.8</span>' : ""}</div>
+    ${statsBox(m)}
+    ${m.sk.length ? `<div class="row"><span class="k">สกิล:</span><div class="chips">${m.sk.map(skillLine).join("")}</div></div>` : ""}
+    <div class="row"><span class="k">ของดรอป:</span>${drops.length ? `<div class="drop">${drops.join("")}</div>` : ' <span class="lv">ไม่มี</span>'}</div>
+    ${where.join("")}
+  </div></div>`;
+}
+function renderMons(more){
+  if (!more) mLimit = 60;
+  const q = $("mq").value.trim().toLowerCase(), wh = $("mwhere").value, el = $("mel").value;
+  const mn = +$("mmin").value || 0, mx = $("mmax").value === "" ? 999 : +$("mmax").value;
+  const qm = /^\d+$/.test(q) ? +q : null;
+  const list = G.mons.filter(m => m.lv >= mn && m.lv <= mx && (el === "" || m.el == el)
+    && (!wh || m[wh].length) && (!$("mdrop").checked || m.dr.length || m.rd.length)
+    && (!$("mcatch").checked || m.c) && (!$("mnew").checked || m.new)
+    && (!q || (qm !== null ? (m.id === qm || m.e.includes(qm) || m.w.includes(qm) || m.v.includes(qm))
+      : m.n.toLowerCase().includes(q) || m.dr.concat(m.rd).some(i => G.items[i] && G.items[i].n.toLowerCase().includes(q))
+        || m.e.concat(m.w, m.v).some(x => mapName(x).toLowerCase().includes(q)))));
+  $("mcount").textContent = `พบ ${num(list.length)} ตัว`;
+  $("mlist").innerHTML = list.slice(0, mLimit).map(monCard).join("") || '<div class="empty">ไม่พบ</div>';
+  $("mmore").style.display = list.length > mLimit ? "" : "none";
+}
+["mq","mwhere","mel","mmin","mmax","mdrop","mcatch","mnew"].forEach(id => $(id).addEventListener("input", () => renderMons()));
+$("mmore").onclick = () => { mLimit += 60; renderMons(true); };
+
+// ---------- items ----------
+const items = Object.entries(G.items).map(([id, it]) => Object.assign({id:+id}, it));
+let iLimit = 60;
+function itemCard(it){
+  const ic = it.ic ? `<img src="img/i${it.ic}.png" alt="" loading="lazy">` : "";
+  const dr = G.drops[it.id] || [];
+  const sh = G.shops[it.id];
+  const seen = new Set();
+  const mons = dr.filter(([id, r]) => monById[id] && !seen.has(id + ":" + r) && seen.add(id + ":" + r)).map(([id, r]) => {
+    const pc = merged(monById[id]).find(x => x[0] === it.id && x[1] === r);
+    return `<button class="chip${r ? " rare" : ""}" data-mon="${id}">${esc(monById[id].n)} <span class="lv">Lv ${monById[id].lv} · ${pc ? pc[2] : 0}%</span></button>`;
+  });
+  const props = it.p.filter(([a]) => ATTR[a]).map(([a, v]) => `${ATTR[a]} ${v > 0 ? "+" : ""}${v}`).join(", ");
+  return `<div class="card"><div class="ipic">${ic}</div><div class="body">
+    <div class="name">${esc(it.n)} <span class="lv">#${it.id}${it.f ? " · " + FIT[it.f] : ""}${it.lv ? " · Lv " + it.lv : ""}</span>${it.q ? ` <span class="tag">${QUAL[it.q] || ""}</span>` : ""}${it.new ? ` <span class="badge new">ใหม่ 1.8</span>` : ""}</div>
+    ${props ? `<div class="row"><span class="k">ค่า:</span> ${esc(props)}</div>` : ""}
+    ${mons.length ? `<div class="row"><span class="k">ดรอปจาก:</span>${chipList(mons, 8)}</div>` : ""}
+    ${sh ? `<div class="row"><span class="k">ซื้อได้ที่ร้านใน:</span>${mapChips(sh)}${it.buy > 0 ? ` <span class="lv">ราคา ${num(it.buy)}</span>` : ""}</div>` : ""}
+    ${it.sell > 0 ? `<div class="row"><span class="k">ขายได้</span> ${num(it.sell)}</div>` : ""}
+    ${it.d ? `<div class="desc">${esc(it.d)}</div>` : ""}
+  </div></div>`;
+}
+function renderItems(more){
+  if (!more) iLimit = 60;
+  const q = $("iq").value.trim().toLowerCase(), k = $("ikind").value, f = $("ifit").value;
+  const list = items.filter(it => (k === "" || (k === "drop" ? G.drops[it.id] : k === "shop" ? G.shops[it.id] : it.f >= 1 && it.f <= 6))
+    && (f === "" || it.f == f) && (!$("inew").checked || it.new)
+    && (!q || it.n.toLowerCase().includes(q) || (G.drops[it.id] || []).some(([id]) => monById[id] && monById[id].n.toLowerCase().includes(q))))
+    .sort((a, b) => (a.lv - b.lv) || (a.id - b.id));
+  $("icount").textContent = `พบ ${num(list.length)} ชิ้น`;
+  $("ilist").innerHTML = list.slice(0, iLimit).map(itemCard).join("") || '<div class="empty">ไม่พบ</div>';
+  $("imore").style.display = list.length > iLimit ? "" : "none";
+}
+["iq","ikind","ifit","inew"].forEach(id => $(id).addEventListener("input", () => renderItems()));
+$("imore").onclick = () => { iLimit += 60; renderItems(true); };
+
+// ---------- NPCs ----------
+let nLimit = 60;
+const shopMaps = {}; Object.entries(G.shops).forEach(([i, ms]) => ms.forEach(m => (shopMaps[m] = shopMaps[m] || []).push(+i)));
+function npcCard(n){
+  const pic = n.img ? `<img src="img/p${n.img}.png" alt="" loading="lazy">` : "";
+  return `<div class="card"><div class="pic">${pic}</div><div class="body">
+    <div class="name">${esc(n.n)} <span class="lv">#${n.id}</span> ${n.new ? '<span class="badge new">ใหม่ 1.8</span>' : ""}</div>
+    <div class="row"><span class="k">อยู่ที่:</span>${mapChips([...new Set(n.pos.map(p => p[0]))])}</div>
+    ${posText(n.pos)}
+  </div></div>`;
+}
+function renderNpcs(more){
+  if (!more) nLimit = 60;
+  const q = $("nq").value.trim().toLowerCase(), qm = /^\d+$/.test(q) ? +q : null;
+  const list = G.people.filter(n => (!$("nnew").checked || n.new)
+    && (!q || (qm !== null ? n.id === qm || n.pos.some(p => p[0] === qm) : n.n.toLowerCase().includes(q) || n.pos.some(p => mapName(p[0]).toLowerCase().includes(q)))));
+  $("ncount").textContent = `พบ ${num(list.length)} ตัว`;
+  $("nlist").innerHTML = list.slice(0, nLimit).map(npcCard).join("") || '<div class="empty">ไม่พบ</div>';
+  $("nmore").style.display = list.length > nLimit ? "" : "none";
+}
+["nq","nnew"].forEach(id => $(id).addEventListener("input", () => renderNpcs()));
+$("nmore").onclick = () => { nLimit += 60; renderNpcs(true); };
+
+// ---------- maps ----------
+const mapMons = {};
+G.mons.forEach(m => [["e", m.e], ["w", m.w], ["v", m.v]].forEach(([k, ms]) => ms.forEach(x => { (mapMons[x] = mapMons[x] || {e:[],w:[],v:[]})[k].push(m.id); })));
+const mapNpcs = {}; G.people.forEach(n => new Set(n.pos.map(p => p[0])).forEach(x => (mapNpcs[x] = mapNpcs[x] || []).push(n)));
+const mapIds = Object.keys(G.maps).map(Number).sort((a, b) => a - b);
+const newMaps = new Set(G.newmaps || []);
+let pLimit = 40;
+const monChip = id => { const m = monById[id]; return `<button class="chip" data-mon="${id}">${m.img ? `<img src="img/p${m.img}.png" alt="">` : ""}${esc(m.n)} <span class="lv">Lv ${m.lv}</span></button>`; };
+function mapBlock(m){
+  const mm = mapMons[m] || {e:[],w:[],v:[]}, ex = G.exits[m] || [], np = mapNpcs[m] || [], sh = shopMaps[m] || [];
+  const lv = mm.e.map(i => monById[i].lv);
+  return `<details id="map-${m}"><summary>${esc(mapLabel(m))}${newMaps.has(m) ? ` <span class="badge new">ใหม่ 1.8</span>` : ""}${lv.length ? ` <span class="lv">มอนสเตอร์สุ่ม Lv ${Math.min(...lv)}–${Math.max(...lv)}</span>` : ""}</summary>
+    ${mm.e.length ? `<div class="row"><span class="k">พบแบบสุ่ม:</span>${chipList(mm.e.map(monChip), 12)}</div>` : ""}
+    ${mm.w.length ? `<div class="row"><span class="k">ยืนบนแผนที่:</span>${chipList(mm.w.map(monChip), 12)}</div>` : ""}
+    ${mm.v.length ? `<div class="row"><span class="k">ในอีเวนต์:</span>${chipList(mm.v.map(monChip), 12)}</div>` : ""}
+    ${np.length ? `<div class="row"><span class="k">NPC:</span>${chipList(np.map(n => `<button class="chip" data-npc="${n.id}">${esc(n.n)}</button>`), 12)}</div>` : ""}
+    ${sh.length ? `<div class="row"><span class="k">ร้านขาย:</span>${chipList(sh.map(i => itemChip(i, 0)), 12)}</div>` : ""}
+    ${ex.length ? `<div class="row"><span class="k">ทางออกไป:</span>${chipList([...new Map(ex.map(e => [e[0], e])).values()].map(([d, x, y]) => `<button class="chip" data-map="${d}">${esc(mapLabel(d))} <span class="lv">ทางออก X:${x} Y:${y}</span></button>`), 10)}</div>` : ""}
+  </details>`;
+}
+function renderMaps(more, open){
+  if (!more) pLimit = 40;
+  const q = $("pq").value.trim().toLowerCase(), qm = /^\d+$/.test(q) ? +q : null;
+  const list = mapIds.filter(m => (mapMons[m] || mapNpcs[m] || G.exits[m]) && (!$("pnew").checked || newMaps.has(m)) && (!q || (qm !== null ? String(m).includes(q) : mapName(m).toLowerCase().includes(q))));
+  $("pcount").textContent = `พบ ${num(list.length)} แผนที่`;
+  $("plist").innerHTML = list.slice(0, pLimit).map(mapBlock).join("") || '<div class="empty">ไม่พบ</div>';
+  $("pmore").style.display = list.length > pLimit ? "" : "none";
+  if (open) { const d = $("map-" + open); if (d) d.open = true; }
+}
+["pq","pnew"].forEach(id => $(id).addEventListener("input", () => renderMaps()));
+$("pmore").onclick = () => { pLimit += 40; renderMaps(true); };
+
+// ---------- skills ----------
+const skills = Object.entries(G.skills).map(([id, s]) => Object.assign({id:+id}, s));
+const skUsers = {}; G.mons.forEach(m => m.sk.forEach(s => (skUsers[s] = skUsers[s] || []).push(m.id)));
+let sLimit = 60;
+// way (打法, Skill_C): 0-2 damage (0 single, 1 several hits, 2 with movement); the rest grouped
+// from the 1.8 skills of each value (names / descriptions)
+const WAY = {0:"โจมตี / ทักษะทั่วไป",1:"โจมตี",2:"โจมตี",3:"ผนึก/ควบคุม (น้ำแข็ง ลม หลับ)",4:"ป้องกัน/สะท้อน",5:"สลายสภาวะผิดปกติ",
+  6:"ฟื้นฟู SP",7:"ฟื้นฟู HP",8:"ชุบชีวิต",9:"แบ่งร่าง/ซ่อนกาย",10:"ตั้งรับ",11:"จับขุนพล",12:"หลบหนี/ขับไล่",13:"ใช้สิ่งของ",
+  14:"ฟื้นฟู HP/SP",15:"สภาวะผิดปกติ (พิษ สับสน ย่อ)",16:"สลายการป้องกัน",17:"คุ้มครอง",18:"สลายสภาวะฝ่ายเรา/อัญเชิญ",
+  19:"คาถาเพิ่มพลัง",20:"สุ่มใช้สกิล",21:"ยั่วยุ",22:"พิเศษ"};
+const AK = ["เวทย์","กายภาพ","กายภาพ","อาวุธล้อมเมือง"];
+const isDmg = s => s.w <= 2 && s.g > 0;
+// targets of each area as the server picks them (MobileBattle.Area): 2 columns (back, front) x
+// 5 rows, the chosen target in the middle of the front column; divisor = damage split
+const AREA = {1:["ตัวเดียว",1,[[1,2]]],2:["2 ตัว (หน้า-หลัง)",2,[[1,2],[0,2]]],3:["3 ตัว (แนวตั้ง)",2,[[1,1],[1,2],[1,3]]],
+  4:["3 ตัว (แนวตั้ง)",2,[[1,1],[1,2],[1,3]]],5:["กากบาท",3,[[1,1],[1,2],[1,3],[0,2]]],6:["6 ตัว",3,[[0,1],[0,2],[0,3],[1,1],[1,2],[1,3]]],
+  7:["ทั้งแถว (5 ตัว)",3,[[1,0],[1,1],[1,2],[1,3],[1,4]]],8:["ทั้งทีม (10 ตัว)",4,[0,1].flatMap(c => [0,1,2,3,4].map(r => [c, r]))]};
+const areaOf = s => AREA[s.a] || AREA[1];
+function shape(s){
+  const cells = areaOf(s)[2], on = (c, r) => cells.some(([x, y]) => x === c && y === r);
+  let h = '<span class="shape" title="แถวบน = แนวหลัง, แถวล่าง = แนวหน้า, ช่องเข้ม = เป้าหลัก">';
+  for (const c of [0, 1]) for (let r = 0; r < 5; r++) h += `<i class="${c === 1 && r === 2 ? "t" : on(c, r) ? "h" : ""}"></i>`;
+  return h + "</span>";
+}
+function skillCard(s){
+  const ic = s.ic ? `<img src="img/s${s.id}.png" alt="">` : `<span class="noic el${s.el > 5 ? 0 : s.el}">${esc(s.n[0] || "?")}</span>`;
+  const us = skUsers[s.id] || [], [aName, div, cells] = areaOf(s);
+  const stat = s.ak ? "ATK" : "INT × 0.75";
+  const dmg = isDmg(s);
+  const pre = (s.pre || []).filter(p => G.skills[p]);
+  return `<div class="card" id="sk-${s.id}"><div class="skpic">${ic}</div><div class="body">
+    <div class="name">${esc(s.n)} <span class="lv">#${s.id}</span> <span class="badge el${s.el > 5 ? 0 : s.el}">${EL[s.el] || "อื่น ๆ"}</span>
+      <span class="tag${dmg ? " ok" : ""}">${esc(WAY[s.w] || "อื่น ๆ")}</span>${s.new ? ` <span class="badge new">ใหม่ 1.8</span>` : ""}</div>
+    <div class="row">${shape(s)}<b>${esc(aName)}</b> <span class="lv">(โดน ${cells.length} ช่อง${dmg ? `, ดาเมจต่อตัว ÷${div}` : ""})</span></div>
+    ${dmg ? `<div class="row"><span class="k">ดาเมจ:</span> ${AK[s.ak] || "กายภาพ"} คิดจาก <b>${stat}</b> · เกรด <b>${s.g}</b>
+      <span class="lv">= (Lv + ${stat}) × (${s.g} + 0.1×เลเวลสกิล) ÷ ${div}</span> <span class="tag no" title="1.8 ไม่มีสูตรใน client: ใช้สูตรของ server นี้ไปก่อน">สูตรชั่วคราว</span></div>` : ""}
+    ${s.rd ? `<div class="row"><span class="k">ติดสภาวะ:</span> ${s.rd >= 4 ? "ต่อเนื่อง 3 เทิร์น" : s.rd + " เทิร์น"}</div>` : ""}
+    <div class="row"><span class="k">SP</span> ${s.sp} · <span class="k">เลเวลสูงสุด</span> ${s.max}${s.need ? ` · <span class="k">เรียนได้ที่ Lv</span> ${s.need}` : ""}
+      ${s.lp ? ` · <span class="k">แต้มเรียน</span> ${s.lp}${s.up ? ` (+${s.up}/เลเวล)` : ""}` : ""}${s.tn ? ` · <span class="tag no">ต้องจุติ</span>` : ""}</div>
+    ${pre.length ? `<div class="row"><span class="k">ต้องเรียนก่อน:</span><div class="chips">${pre.map(skillLine).join("")}</div></div>` : ""}
+    ${s.d ? `<div class="desc">${esc(s.d)}</div>` : ""}
+    ${us.length ? `<div class="row"><span class="k">มอนสเตอร์ที่ใช้:</span>${chipList(us.map(monChip), 6)}</div>` : ""}
+  </div></div>`;
+}
+function renderSkills(more){
+  if (!more) sLimit = 60;
+  const q = $("sq").value.trim().toLowerCase(), el = $("sel").value, ty = $("stype").value, st = $("sstat").value, ar = $("sarea").value;
+  const list = skills.filter(s => (el === "" || (el === "5" ? s.el >= 5 : s.el == el))
+    && (!ty || (ty === "dmg") === isDmg(s)) && (!st || (isDmg(s) && (st === "atk") === !!s.ak))
+    && (!ar || (ar === "3" ? s.a === 3 || s.a === 4 : ar === "1" ? !AREA[s.a] || s.a === 1 : s.a == ar))
+    && (!$("smon").checked || skUsers[s.id]) && (!$("snew").checked || s.new) && (!q || s.n.toLowerCase().includes(q)));
+  $("scount").textContent = `พบ ${num(list.length)} สกิล`;
+  $("slist").innerHTML = list.slice(0, sLimit).map(skillCard).join("") || '<div class="empty">ไม่พบ</div>';
+  $("smore").style.display = list.length > sLimit ? "" : "none";
+}
+["sq","sel","stype","sstat","sarea","smon","snew"].forEach(id => $(id).addEventListener("input", () => renderSkills()));
+$("smore").onclick = () => { sLimit += 60; renderSkills(true); };
+
+// ---------- cross links ----------
+
+// ---------- mounts ----------
+(function(){
+  const M = G.mounts; if (!M) return;
+  const mi = id => { const it = M.items[id]; return it ? `${it.ic ? `<img class="sic" src="img/i${it.ic}.png" alt="">` : ""}${esc(it.n)}` : "#" + id; };
+  const FEED = ["ATK", "INT", "DEF", "HP สูงสุด", "SP สูงสุด"];
+  $("mgrow").innerHTML = `<table class="tbl"><tr><th>ระดับ</th><th>ความเร็ววิ่ง (ตอนขี่)</th><th>เลี้ยงได้ถึงขั้น</th><th>เลื่อนไประดับถัดไปใช้</th></tr>` +
+    M.grow.map((g, i) => `<tr><td>${g.lv}</td><td>+${g.sp}</td><td>${g.lv}</td><td>${i + 1 < M.grow.length ? `${mi(g.it)} × ${num(g.c)} + เงิน ${num(g.g)}` : "สูงสุด"}</td></tr>`).join("") + `</table>`;
+  $("mfeed").innerHTML = `<table class="tbl"><tr><th>ขั้น</th>${FEED.map((f, k) => `<th>${f}<br><span class="lv">${mi(M.grow[0].a[k][1])}</span></th>`).join("")}</tr>` +
+    M.grow.map(g => `<tr><td>${g.lv}</td>${g.a.map(a => `<td>+${num(a[0])} <span class="lv">(ป้อน ${num(a[2])})</span></td>`).join("")}</tr>`).join("") + `</table>`;
+  const SLOT = {1: "บังเหียน", 2: "อานม้า", 3: "แส้ม้า", 4: "เกือกม้า", 5: "โกลนม้า"};
+  const QN = ["ทั่วไป", "ปานกลาง", "ยอดเยี่ยม", "สุดยอด"];
+  const std = M.equip.filter(e => e.n.includes("‧"));
+  const sets = [...new Set(std.map(e => e.n.split("‧")[1].replace(/^(อานม้า|แส้ม้า|โกลนม้า|เกือกม้า|บังเหียน)/, "")))];
+  const bySlot = {};
+  std.filter(e => e.n.includes("ระบำดาบ")).forEach(e => { (bySlot[e.fit] = bySlot[e.fit] || {})[e.q] = e; });
+  $("mequip").innerHTML = `<table class="tbl"><tr><th>ช่อง</th><th>เพิ่ม</th>${QN.map(q => `<th>${q}</th>`).join("")}</tr>` +
+    Object.keys(SLOT).map(f => { const r = bySlot[f] || {}, any = Object.values(r)[0];
+      return `<tr><td>${SLOT[f]}</td><td>${any ? ATTR[any.a] || any.a : ""}</td>${[0,1,2,3].map(q => r[q] ? `<td>+${num(r[q].v[0])} → +${num(r[q].v[r[q].v.length - 1])}</td>` : "<td></td>").join("")}</tr>`; }).join("") +
+    `</table><p class="lv">ชุดมาตรฐานมี ${sets.length} ลาย (${sets.map(esc).join(", ")}) ค่าเริ่มต้นเท่ากันทุกลาย แต่ค่าที่ขั้น 10 ต่างกันเล็กน้อยในบางช่อง ตารางนี้ใช้ลายระบำดาบ</p>` +
+    `<p>ชุดพิเศษ (บางชิ้นเพิ่มค่าต่างจากช่องปกติ):</p><table class="tbl"><tr><th>ชื่อ</th><th>ช่อง</th><th>เพิ่ม</th><th>ไม่ตีบวก → ขั้น 10</th></tr>` +
+    M.equip.filter(e => !e.n.includes("‧")).map(e => `<tr><td>${esc(e.n)}</td><td>${SLOT[e.fit] || e.fit}</td><td>${ATTR[e.a] || e.a}</td><td>+${num(e.v[0])} → +${num(e.v[e.v.length - 1])}</td></tr>`).join("") + `</table>`;
+  const srcs = [...new Set(M.looks.map(l => l.s).filter(Boolean))];
+  $("mts").innerHTML += srcs.map(s => `<option>${esc(s)}</option>`).join("");
+  function renderLooks(){
+    const q = $("mtq").value.trim().toLowerCase(), s = $("mts").value, c = $("mtc").checked;
+    const list = M.looks.filter(l => l.n && (!q || l.n.toLowerCase().includes(q) || String(l.id) === q) && (!s || l.s === s) && (!c || l.c));
+    $("mtcount").textContent = `พบ ${num(list.length)} ลักษณะ (ทั้งหมด ${M.looks.length})`;
+    $("mtlist").innerHTML = list.map(l => `<div class="card"><div class="pic">${l.img ? `<img src="img/p${l.img}.png" alt="" loading="lazy">` : ""}</div><div class="body">
+      <div class="name">${esc(l.n)} <span class="lv">#${l.id}</span></div>
+      <div class="row"><span class="k">ได้จาก:</span> ${esc(l.s || "?")}</div>
+      <div class="row">${l.c ? '<span class="tag ok">จับได้ในการต่อสู้</span>' : '<span class="tag">จับไม่ได้</span>'} <span class="lv">ขนาด ${l.sc}%</span></div>
+    </div></div>`).join("") || '<div class="empty">ไม่พบ</div>';
+  }
+  ["mtq","mts","mtc"].forEach(id => $(id).addEventListener("input", renderLooks));
+  renderLooks();
+})();
+document.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  if (b.dataset.map) { $("pq").value = b.dataset.map; show("maps"); renderMaps(false, b.dataset.map); }
+  else if (b.dataset.mon) { $("mq").value = monById[b.dataset.mon].n; ["mwhere","mel","mmin","mmax"].forEach(i => $(i).value = ""); ["mdrop","mcatch","mnew"].forEach(i => $(i).checked = false); show("mons"); renderMons(); }
+  else if (b.dataset.item) { $("iq").value = G.items[b.dataset.item].n; $("ikind").value = ""; $("ifit").value = ""; show("items"); renderItems(); }
+  else if (b.dataset.npc) { $("nq").value = String(b.dataset.npc); $("nnew").checked = false; show("npcs"); renderNpcs(); }
+  else if (b.dataset.skill) { $("sq").value = G.skills[b.dataset.skill].n; $("sel").value = ""; show("skills"); renderSkills(); }
+});
+renderMons(); renderItems(); renderNpcs(); renderMaps(); renderSkills();
+</script>
+</body>
+</html>
