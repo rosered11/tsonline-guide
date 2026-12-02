@@ -909,7 +909,7 @@ img.ii{width:22px;height:22px;vertical-align:-6px;margin-right:3px;image-renderi
       <ul>
         <li>ระหว่างศึกตีเมือง ยืนในสมรภูมิเมืองนั้น กดไอเทมรถศึก → <b>จัดวาง</b> = ลากรถเข้าสนาม (สูงสุด 5 คัน) <span class="tag no">server นี้</span></li>
         <li><b>แตะรถเพื่อขึ้นขับ</b> พาไปจอดใกล้หอระวังภัย / กำแพง / ประตูเมือง (ระยะไม่เกินประมาณ 350 px) รถที่ขับได้: รถชน รถดาบ รถหน้าไม้ รถยิงหิน หอบันได <span class="tag ok">1.8</span></li>
-        <li>ตอนเราตีจุดไหน <b>รถที่จอดใกล้จุดนั้นเข้าช่วยตีในการต่อสู้</b> (รถยิงหินใช้ทุบประตูเมืองตามคู่มือเกม) รถตายในการต่อสู้ = พัง ลากคันใหม่มาแทน</li>
+        <li>ตอนเราตีจุดไหน <b>รถที่จอดใกล้จุดนั้นเข้าช่วยตีในการต่อสู้</b> (ดูตาราง "รู้จักหน่วยรบ" ว่ารถไหนตีประตูแรง) รถตายในการต่อสู้ = พัง ลากคันใหม่มาแทน</li>
         <li><b>ทหารรักษาเมืองออกโจมตีรถ</b> ทุกประมาณ 100 วินาที (พร้อมกันสูงสุด 2 กลุ่ม) ถึงรถแล้วไม่มีใครสกัดภายใน 60 วินาที = รถพัง แตะทหารเพื่อสู้ปกป้องรถ (รถอยู่ในการต่อสู้ด้วย)</li>
         <li>จบศึก รถที่ยังไม่พังกลับเข้าคลังกองทัพ <span class="tag ok">คู่มือเกม</span></li>
       </ul>
@@ -924,6 +924,55 @@ img.ii{width:22px;height:22px;vertical-align:-6px;margin-right:3px;image-renderi
         <li>ไม่เตรียมตัว (ขุนพลอ่อน ไม่มีทหาร ไม่มียา) แพ้ได้จริง <span class="tag no">ชั่วคราว</span></li>
       </ul>
       <div class="note">HP ประตูใช้ตามคู่มือเกมจริง (7,000 / 12,000) ถ้ายากเกินไปผู้ดูแลปรับได้ <span class="tag no">ชั่วคราว</span></div>
+
+      <h3>รู้จักหน่วยรบ: ภาพ ค่าพลัง ดาเมจ (อัปเดต 2 ธ.ค. 2026)</h3>
+      <p>ทุกหน่วยใน 1.8 <b>ไม่มีธาตุ</b> จึงไม่มีการชนะทางธาตุ ตัดสินกันที่ <b>ดาเมจต่อครั้ง</b>, <b>จำนวนเป้า</b> และ <b>HP</b> เท่านั้น ค่าพลังและสกิลมาจากข้อมูลเกม 1.8 <span class="tag ok">1.8</span> ส่วนดาเมจคำนวณด้วยสูตรของ server นี้ <span class="tag no">server นี้</span></p>
+      <div class="note"><b>ดาเมจในตาราง</b> = ดาเมจต่อเป้า 1 ครั้ง ตอนตีหอระวังภัย (Lv85, DEF 15) และประตูเมือง (Lv85, DEF 63) เมื่อกำแพงเมืองยังอยู่ครบ 4 จุด ประตูเมืองป้องกัน ×2 ดาเมจจะลดลงตามตัวเลขบรรทัดล่าง ค่าจริงสุ่ม ±2 และพลาดได้ 5% รถศึกเลือกเป้าเองแบบสุ่ม (ประตูหรือทหารป้อมก็ได้)<br>
+      เทียบ: หอระวังภัย HP 7,000 ประตูเมือง HP 12,000 (+20% ต่อระดับเมือง)</div>
+      <h3 style="font-size:15px">เป้าหมายในสนาม</h3>
+      <div class="sprites">
+        <figure><img src="img/p1205.png" alt=""><figcaption><b>ผนังไม้</b><br>HP 3,000<br>ผนังละ +25% ป้องกันหอระวังภัย</figcaption></figure>
+        <figure><img src="img/p1189.png" alt=""><figcaption><b>หอระวังภัย</b><br>HP 7,000<br>ต้องแตกใน 20 เทิร์น</figcaption></figure>
+        <figure><img src="img/p1203.png" alt=""><figcaption><b>กำแพงเมือง</b><br>HP 3,000<br>กำแพงละ +25% ป้องกันประตู</figcaption></figure>
+        <figure><img src="img/p1187.png" alt=""><figcaption><b>ประตูเมือง</b><br>HP 12,000+<br>แตก = ได้เมือง</figcaption></figure>
+      </div>
+      <h3 style="font-size:15px">รถศึกและอาคาร (เครื่องจักรศึก)</h3>
+      <div class="tblwrap"><table class="tbl"><tr><th>ภาพ</th><th>ชื่อ</th><th>HP</th><th>ATK / DEF / AGI</th><th>สกิล</th><th>ดาเมจต่อครั้ง<br>หอระวังภัย / ประตูเมือง</th><th>เหมาะกับ</th></tr>
+        <tr><td><img src="img/p1185.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รั้วไม้หนาม</b> <span class="lv">Lv50</span><br><span class="tag no">ตั้งอยู่กับที่</span></td><td>291</td><td>17 / 17 / 17</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>ไม่โจมตี ใช้กั้นและรับดาเมจแทน</td></tr>
+        <tr><td><img src="img/p1161.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>หอโจมตี</b> <span class="lv">Lv60</span><br><span class="tag ok">ขับได้</span></td><td>1,278</td><td>25 / 27 / 25</td><td>หอโจมตี/หอธนู · เป้าเดียว</td><td>240 / 192<br><span class="lv">กำแพงครบ: 129</span></td><td>ขับได้ ดาเมจเดี่ยวกลาง ๆ ตีประตูได้พอใช้</td></tr>
+        <tr><td><img src="img/p1159.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถทะลวง</b> <span class="lv">Lv70</span><br><span class="tag ok">ขับได้</span></td><td>1,454</td><td>39 / 30 / 30</td><td>รถทะลวง · เป้าเดียว</td><td>118 / 70<br><span class="lv">กำแพงครบ: 7</span></td><td>ทนกว่ารถรุ่นแรกอื่น ดาเมจต่ำ ตีประตูที่มีกำแพงแทบไม่เข้า</td></tr>
+        <tr><td><img src="img/p1162.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถดาบ</b> <span class="lv">Lv80</span><br><span class="tag ok">ขับได้</span></td><td>1,130</td><td>49 / 25 / 50</td><td>รถดาบ · เป้าเดียว</td><td>158 / 110<br><span class="lv">กำแพงครบ: 47</span></td><td>ดาเมจเดี่ยว ว่องไวสูง ออกตัวก่อน</td></tr>
+        <tr><td><img src="img/p1164.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถธนู</b> <span class="lv">Lv80</span><br><span class="tag ok">ขับได้</span></td><td>1,251</td><td>52 / 15 / 50</td><td>รถธนู · 3 ตัว (แนวตั้ง)</td><td>98 / 50<br><span class="lv">กำแพงครบ: 1</span></td><td>ยิงหลายตัว ดาเมจต่อตัวต่ำ ใช้เก็บทหารป้อม</td></tr>
+        <tr><td><img src="img/p1163.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถยิงก้อนหิน</b> <span class="lv">Lv80</span><br><span class="tag ok">ขับได้</span></td><td>1,891</td><td>60 / 37 / 20</td><td>รถยิงก้อนหิน · 3 ตัว (แนวตั้ง)</td><td>110 / 62<br><span class="lv">กำแพงครบ: 1</span></td><td>HP สูงสุดในรุ่นแรก ยิงหลายตัวแต่ดาเมจต่ำ ไม่เหมาะทุบประตู</td></tr>
+        <tr><td><img src="img/p1186.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>หอธนู</b> <span class="lv">Lv85</span><br><span class="tag no">ตั้งอยู่กับที่</span></td><td>1,926</td><td>75 / 63 / 1</td><td>หอโจมตี/หอธนู · เป้าเดียว</td><td>540 / 492<br><span class="lv">กำแพงครบ: 429</span></td><td>ดาเมจเดี่ยวสูงสุดในรุ่นแรก แต่ขับไม่ได้ วางตรงไหนอยู่ตรงนั้น</td></tr>
+        <tr><td><img src="img/p1646.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รั้วหนามแกร่ง</b> <span class="lv">Lv100</span><br><span class="tag no">ตั้งอยู่กับที่</span></td><td>1,257</td><td>1 / 1 / 1</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>ไม่โจมตี HP สูง ใช้กั้นและรับดาเมจแทน</td></tr>
+        <tr><td><img src="img/p1651.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>หอโจมตีธนู</b> <span class="lv">Lv110</span><br><span class="tag ok">ขับได้</span></td><td>2,272</td><td>38 / 40 / 35</td><td>หอโจมตีธนู · ทั้งแถว 5 ตัว</td><td>591 / 543<br><span class="lv">กำแพงครบ: 480</span></td><td>ยิงทั้งแถว ขับได้ ดีทั้งเก็บทหารและตีประตู</td></tr>
+        <tr><td><img src="img/p1471.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถศึกวัวไม้</b> <span class="lv">Lv120</span><br><span class="tag ok">ขับได้</span></td><td>2,445</td><td>52 / 43 / 40</td><td>รถศึกวัวไม้ · เป้าเดียว</td><td>1,792 / 1,744<br><span class="lv">กำแพงครบ: 1,681</span></td><td>พุ่งชนเดี่ยวแรงมาก ตัวหลักทุบประตู</td></tr>
+        <tr><td><img src="img/p1652.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถดาบเหล็กกล้า</b> <span class="lv">Lv130</span><br><span class="tag ok">ขับได้</span></td><td>1,816</td><td>62 / 38 / 60</td><td>รถดาบเหล็กกล้า · เป้าเดียว</td><td>2,012 / 1,964<br><span class="lv">กำแพงครบ: 1,901</span></td><td>พุ่งชนเดี่ยวแรงที่สุด ตัวหลักทุบประตู ว่องไวสูง</td></tr>
+        <tr><td><img src="img/p1656.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถธนูกล</b> <span class="lv">Lv130</span><br><span class="tag ok">ขับได้</span></td><td>1,994</td><td>65 / 28 / 60</td><td>รถธนูกล · 6 ตัว</td><td>745 / 697<br><span class="lv">กำแพงครบ: 634</span></td><td>ยิง 6 ตัว ดาเมจดี เก็บทหารป้อมเร็ว</td></tr>
+        <tr><td><img src="img/p1446.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>รถยิงหินยักษ์</b> <span class="lv">Lv130</span><br><span class="tag ok">ขับได้</span></td><td>3,034</td><td>73 / 50 / 30</td><td>รถยิงหินยักษ์ · กากบาท 4 ตัว</td><td>780 / 732<br><span class="lv">กำแพงครบ: 669</span></td><td>HP สูงมาก ยิงกากบาท ดาเมจดี ทนและตีได้ทั้งประตูและทหาร</td></tr>
+        <tr><td><img src="img/p1647.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>หอธนูเทพ</b> <span class="lv">Lv135</span><br><span class="tag no">ตั้งอยู่กับที่</span></td><td>3,060</td><td>88 / 76 / 1</td><td>หอธนูเทพ · ทั้งทีม 10 ตัว</td><td>680 / 632<br><span class="lv">กำแพงครบ: 570</span></td><td>ยิงทั้งทีม แต่ขับไม่ได้ วางตรงไหนอยู่ตรงนั้น</td></tr>
+      </table></div>
+      <h3 style="font-size:15px">กำลังพล (ทหาร)</h3>
+      <div class="tblwrap"><table class="tbl"><tr><th>ภาพ</th><th>ชื่อ</th><th>HP</th><th>ATK / DEF / AGI</th><th>สกิล</th><th>ดาเมจต่อครั้ง<br>หอระวังภัย / ประตูเมือง</th><th>หมายเหตุ</th></tr>
+        <tr><td><img src="img/p1130.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ทหารเดินเท้า</b> <span class="lv">Lv30</span><br></td><td>271</td><td>12 / 5 / 19</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>โจมตีปกติ ตีประตูแทบไม่เข้า ช่วยรับดาเมจ</td></tr>
+        <tr><td><img src="img/p1018.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ทหารศาสตรา</b> <span class="lv">Lv40</span><br></td><td>360</td><td>19 / 11 / 19</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>โจมตีปกติ ตีประตูแทบไม่เข้า ช่วยรับดาเมจ</td></tr>
+        <tr><td><img src="img/p1009.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ทหารเกราะเหล็ก</b> <span class="lv">Lv50</span><br></td><td>451</td><td>28 / 22 / 15</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>โจมตีปกติ ตีประตูแทบไม่เข้า ช่วยรับดาเมจ</td></tr>
+        <tr><td><img src="img/p1141.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ทหารเกราะแกร่ง</b> <span class="lv">Lv60</span><br></td><td>549</td><td>38 / 25 / 17</td><td>โจมตีปกติ</td><td>1 / 1<br><span class="lv">กำแพงครบ: 1</span></td><td>โจมตีปกติ ตีประตูแทบไม่เข้า ช่วยรับดาเมจ</td></tr>
+        <tr><td><img src="img/p1084.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ขุนพลน้อยไว</b> <span class="lv">Lv80</span><br></td><td>1,421</td><td>47 / 35 / 54</td><td>ไดนาไมท์ · เป้าเดียว</td><td>1,297 / 1,249<br><span class="lv">กำแพงครบ: 1,186</span></td><td>ระเบิดเดี่ยวแรง ใช้ตีประตูได้ดี</td></tr>
+        <tr><td><img src="img/p1074.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ขุนพลน้อยศาสตร</b> <span class="lv">Lv90</span><br></td><td>1,594</td><td>54 / 41 / 54</td><td>ไดนาไมท์ · เป้าเดียว</td><td>1,484 / 1,436<br><span class="lv">กำแพงครบ: 1,373</span></td><td>ระเบิดเดี่ยวแรง ใช้ตีประตูได้ดี</td></tr>
+        <tr><td><img src="img/p1142.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ขุนพลน้อยเหล็ก</b> <span class="lv">Lv100</span><br></td><td>1,768</td><td>63 / 62 / 45</td><td>ไดนาไมท์ · เป้าเดียว</td><td>1,693 / 1,645<br><span class="lv">กำแพงครบ: 1,582</span></td><td>ระเบิดเดี่ยวแรง ใช้ตีประตูได้ดี</td></tr>
+        <tr><td><img src="img/p1267.png" alt="" style="max-height:64px;max-width:80px;image-rendering:pixelated"></td><td><b>ขุนพลน้อยแกร่ง</b> <span class="lv">Lv110</span><br></td><td>1,949</td><td>73 / 60 / 47</td><td>ไดนาไมท์ · เป้าเดียว</td><td>1,913 / 1,865<br><span class="lv">กำแพงครบ: 1,802</span></td><td>ระเบิดเดี่ยวแรง ใช้ตีประตูได้ดี</td></tr>
+      </table></div>
+      <h3 style="font-size:15px">สรุป: ใช้อะไรตีอะไร</h3>
+      <ul>
+        <li><b>ทุบประตู/หอระวังภัย:</b> รถดาบเหล็กกล้า, รถศึกวัวไม้ (พุ่งชนเดี่ยว ~1,700–2,000 ต่อครั้ง) และขุนพลน้อย (ไดนาไมท์ ~1,200–1,900)</li>
+        <li><b>เก็บทหารป้อมหลายตัว:</b> รถธนูกล (6 ตัว), รถยิงหินยักษ์ (กากบาท, HP สูงสุดในบรรดารถที่ขับได้), หอโจมตีธนู (ทั้งแถว)</li>
+        <li><b>รถรุ่นแรก</b> (รถทะลวง รถดาบ รถธนู รถยิงก้อนหิน) ดาเมจต่ำมากกับประตูที่กำแพงยังอยู่ ตีกำแพงเมืองให้แตกก่อน หรือใช้รุ่นใหม่</li>
+        <li><b>หอธนู / หอธนูเทพ / รั้ว</b> ขับไม่ได้ เหมาะใช้วางป้องกันเมืองตัวเอง ถ้าลากเข้าสนามตอนบุก ต้องวางในระยะของเป้าเลย</li>
+        <li><b>กำแพงก่อนประตู:</b> กำแพงเมืองครบ 4 จุด ทำให้ประตูป้องกัน ×2 รถรุ่นแรกแทบตีไม่เข้า ตีกำแพงทิ้งก่อนช่วยได้มาก</li>
+      </ul>
+
 
       <h3>หน้า กองทัพ → เตรียมกองทัพ → กองกำลัง (คำสั่งกองทัพ)</h3>
       <ul>
